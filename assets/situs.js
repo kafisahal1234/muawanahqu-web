@@ -25,6 +25,18 @@
     naik.classList.toggle('tampil', y > h * 1.5);
   };
   addEventListener('scroll', saatGulir, { passive: true }); saatGulir();
+  /* navigasi bawah mengecil selama digulir jari, kembali saat berhenti (sama dengan aplikasi MuawanahQu) */
+  if (!diam) {
+    const bawah = $('#bawah'); let jari = false, y0 = null, t = 0;
+    const letak = () => jepit(scrollY, 0, document.documentElement.scrollHeight - innerHeight);
+    ['touchmove', 'wheel'].forEach(n => addEventListener(n, () => { jari = true; }, { passive: true }));
+    addEventListener('click', () => { jari = false; }, true);
+    addEventListener('scroll', () => {
+      if (!jari) return; const y = letak(); if (y0 === null) y0 = y;
+      clearTimeout(t); t = setTimeout(() => { y0 = null; bawah.classList.remove('kecil'); }, 220);
+      if (Math.abs(y - y0) >= 10) bawah.classList.add('kecil');
+    }, { passive: true });
+  }
   naik.onclick = () => keY(0);
   const bukaMenu = b => {
     menu.classList.toggle('buka-menu', b); garis.setAttribute('aria-expanded', b); garis.setAttribute('aria-label', b ? 'Tutup menu' : 'Buka menu');
