@@ -69,10 +69,10 @@ waves = [
 ]
 
 misi = [
- "Menumbuhkan kecintaan kepada Al Qur’an melalui interaksi, membaca, menghafal, dan mentadabburi dengan metode dan suasana yang menyenangkan.",
- "Menanamkan keimanan yang kokoh melalui kajian, diskusi, dan praktik keseharian.",
- "Mendidik akhlak Qur’ani melalui pendidikan dan pembiasaan adab Islami.",
- "Mengajarkan kemandirian dan keterampilan hidup, sehingga santri siap berperan dan berkontribusi bagi kehidupan.",
+ ("Cinta Al Qur’an", "Menumbuhkan kecintaan kepada Al Qur’an melalui interaksi, membaca, menghafal, dan mentadabburi dengan metode dan suasana yang menyenangkan."),
+ ("Iman yang kokoh", "Menanamkan keimanan yang kokoh melalui kajian, diskusi, dan praktik keseharian."),
+ ("Akhlak Qur’ani", "Mendidik akhlak Qur’ani melalui pendidikan dan pembiasaan adab Islami."),
+ ("Mandiri dan terampil", "Mengajarkan kemandirian dan keterampilan hidup, sehingga santri siap berperan dan berkontribusi bagi kehidupan."),
 ]
 
 # Layar terkunci: foto berganti, isinya diambil dari daftar "why" (nomor urutnya).
@@ -112,12 +112,14 @@ skills_html = "".join(
   f'<div class="ket-teks"><h3>{E(a)}</h3><p class="ket-sub">{E(b)}</p><p class="ket-isi">{E(d)}</p></div></article>'
   for (a, b, c, d), v in zip(skills, klip_skill))
 
+foto_program = ["quran", "bahasa", "it", "kuliah", "usaha", "pemimpin"]  # assets/program/, dari brosur PSB, urut seperti "progs"
+
 def program(i, a, b, c):
     ket, _, isi = b.partition(': ')
     butir = "".join(f'<li>{E(x[:1].upper() + x[1:])}</li>' for x in isi.rstrip('.').split(', '))
     t = f'<p class="target">{E(c)}</p>' if c else ''
     return (f'<details name="program"{" open" if i == 0 else ""}><summary><h3>{E(a)}</h3><i aria-hidden="true"></i></summary>'
-            f'<div class="isi"><p>{E(ket)}.</p><ul>{butir}</ul>{t}</div></details>')
+            f'<div class="isi"><div><p>{E(ket)}.</p><ul>{butir}</ul>{t}</div><img src="assets/program/{foto_program[i]}.webp" alt="" loading="lazy"></div></details>')
 progs_html = "".join(program(i, *p) for i, p in enumerate(progs))
 
 def menit(t):
@@ -134,7 +136,7 @@ for k, judul, ket in kelompok:
 
 waves_html = "".join(
   f'<li data-start="{s}" data-end="{e}"><b>{E(n)}</b><span>{E(d)}</span><em></em></li>' for n, d, s, e in waves)
-misi_html = "".join(f'<li>{E(m)}</li>' for m in misi)
+misi_html = "".join(f'<li><h3>{E(j)}</h3><p>{E(m)}</p></li>' for j, m in misi)
 faq_html = "".join(f'<details><summary><h3>{E(q)}</h3><i aria-hidden="true"></i></summary><div class="isi"><p>{E(a)}</p></div></details>' for q, a in faq)
 
 import hashlib, os

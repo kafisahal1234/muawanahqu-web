@@ -100,17 +100,11 @@
 
   }
 
-  /* cuplikan tanpa suara: baru dimuat dan diputar saat terlihat; di HP pembuka memutar satu per satu */
+  /* cuplikan tanpa suara: baru dimuat dan diputar saat terlihat; dijeda saat lewat */
   const putar = v => { if (!v.src) v.src = v.dataset.klip; const p = v.play(); if (p) p.catch(() => {}); };
   if (!diam) {
-    const kecil = matchMedia('(max-width:820px)').matches, pembuka = $$('.h-klip video');
     const amati = new IntersectionObserver(m => m.forEach(e => e.isIntersecting ? putar(e.target) : e.target.pause()), { rootMargin: '0px 25% 0px 25%' });
-    $$('[data-klip]').filter(v => !kecil || !pembuka.includes(v)).forEach(v => amati.observe(v));
-    if (kecil) {
-      let n = 0; $('.h-klip').classList.add('ganti'); pembuka[0].classList.add('kini');
-      pembuka.forEach((v, i) => { v.loop = false; v.onended = () => { if (i !== n) return; n = (i + 1) % pembuka.length; pembuka[n].currentTime = 0; putar(pembuka[n]); pembuka.forEach((x, k) => x.classList.toggle('kini', k === n)); }; });
-      new IntersectionObserver(([e]) => e.isIntersecting ? putar(pembuka[n]) : pembuka[n].pause()).observe($('.hero'));
-    }
+    $$('[data-klip]').forEach(v => amati.observe(v));
   }
 
   /* sambutan Mudir: diputar dengan suara saat ditekan, berhenti bila ditinggal */
@@ -164,9 +158,8 @@
     const h1 = pecah($('h1'));                              /* sesudah muncul, pecahannya dilepas supaya ekor huruf tidak terpotong */
     gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from(h1.words, { yPercent: 115, duration: 1.1, stagger: .1, onComplete: () => h1.revert() })
-      .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: innerWidth > 820 ? .09 : 0, clearProps: 'clipPath' }, 0)
+      .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: .09, clearProps: 'clipPath' }, 0)
       .from('.h-bawah>*', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .55);
-    gsap.from(pecah($('.visi'), { mask: false }).words, { opacity: .16, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.visi', start: 'top 80%', end: 'bottom 45%', scrub: true } });
     gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
     ['#h-program', '#h-biaya', '#h-daftar', '#h-tanya', '.kaki-ajak h2'].forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
     gsap.from('.kaki-foto img', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.kaki', start: 'top bottom', end: 'top top', scrub: true } });
