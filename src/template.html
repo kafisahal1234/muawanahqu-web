@@ -6,7 +6,7 @@
 <title>Kampung Qur’an Al Muawanah | MuawanahQu</title>
 <meta name="description" content="Website resmi Kampung Qur’an Al Muawanah (MuawanahQu), pondok tahfidz modern putra tingkat SMP dan SMA di Metro, Lampung. Informasi pendaftaran santri baru 2027/2028, program tahfidz, kegiatan santri, dan biaya.">
 <link rel="canonical" href="https://muawanahqu.com/">
-<meta name="theme-color" content="#CFE4F4">
+<meta name="theme-color" content="#1F5FAE">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -58,136 +58,106 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/huruf/sofia-sans-xc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/huruf/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pondok-siang.webp" as="image">
 <link rel="stylesheet" href="{{CSS}}">
-<script>document.documentElement.classList.add('js')</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('gerak')</script>
 </head>
 <body>
 <a class="lewati" href="#isi">Langsung ke isi</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="lengkung" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .2 .24 .09 .5 0C.76 .09 1 .2 1 .42V1Z"/></clipPath>
-</defs></svg>
-
 <header class="kepala" id="kepala">
-  <div class="bungkus">
-    <a class="merek" href="#atas" aria-label="Kampung Qur’an Al Muawanah, ke atas"><img src="assets/lambang.webp" alt="" width="50" height="45"><span>Kampung Qur’an<b>Al Muawanah</b></span></a>
-    <nav class="menu" id="menu" aria-label="Menu utama">
-      <a href="#tentang">Tentang</a>
-      <div class="turun">
-        <button type="button" aria-expanded="false" aria-controls="turun-program">Program<i aria-hidden="true"></i></button>
-        <div class="turun-isi" id="turun-program">
-          <a href="#keunggulan"><b>Keunggulan</b><span>Yang dipegang pondok setiap hari</span></a>
-          <a href="#keterampilan"><b>Santri Next</b><span>Enam keterampilan masa depan</span></a>
-          <a href="#program"><b>Program belajar</b><span>Tahfidz, bahasa, IT, dan lainnya</span></a>
-          <a href="#sehari"><b>Sehari di pondok</b><span>Dari tahajud sampai istirahat</span></a>
-        </div>
+  <a class="merek" href="#atas" aria-label="Kampung Qur’an Al Muawanah, ke atas"><img src="assets/logo.png" alt="" width="46" height="46"><span>Kampung Qur’an<b>Al Muawanah</b></span></a>
+  <nav class="menu" id="menu" aria-label="Menu utama">
+    <a href="#tentang">Tentang</a>
+    <div class="turun">
+      <button type="button" aria-expanded="false" aria-controls="turun-program">Program<i aria-hidden="true"></i></button>
+      <div class="turun-isi" id="turun-program">
+        <a href="#alasan"><b>Kehidupan pondok</b><span>Halaqah, adab, dan pendampingan</span></a>
+        <a href="#keterampilan"><b>Santri Next</b><span>Enam keterampilan masa depan</span></a>
+        <a href="#sehari"><b>Sehari di pondok</b><span>Dari tahajud sampai istirahat</span></a>
+        <a href="#program"><b>Program belajar</b><span>Tahfidz, bahasa, IT, dan lainnya</span></a>
       </div>
-      <a href="#galeri">Galeri</a>
-      <a href="#biaya">Biaya</a>
-      <a href="#tanya">Tanya jawab</a>
-      <a class="menu-masuk" href="{{LOGIN}}">Masuk aplikasi</a>
-    </nav>
-    <a class="tbl tbl-emas kecil" href="#daftar">Daftar</a>
-    <button type="button" class="garis" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><i></i><i></i></button>
-  </div>
+    </div>
+    <a href="#biaya">Biaya</a>
+    <a href="#tanya">Tanya jawab</a>
+    <a class="menu-masuk" href="{{LOGIN}}">Masuk aplikasi</a>
+  </nav>
+  <a class="tbl tbl-emas kecil" href="#daftar">Daftar</a>
+  <button type="button" class="garis" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><i></i><i></i></button>
 </header>
 
 <main id="isi">
 <section class="hero" id="atas" aria-labelledby="judul">
-  <div class="bungkus">
-    <div class="hero-teks">
-      <h1 id="judul">Generasi Qur’ani, pemimpin masa depan</h1>
-      <p class="hero-nama">{{NAME}}. Sekolah berasrama khusus putra tingkat SMP dan SMA di Kota Metro, Lampung.</p>
-      <div class="aksi">
-        <a class="tbl tbl-emas" data-magnet href="#daftar">Daftar santri baru</a>
-        <a class="tbl tbl-garis" href="{{WA}}" target="_blank" rel="noopener">{{WA_ICON}}Tanya panitia</a>
-      </div>
-      <p class="hero-status" id="status">Pendaftaran tahun ajaran 2027/2028</p>
-    </div>
-    <div class="hero-gambar">
-      <div class="jendela"><img src="assets/gedung-tinggi.webp" width="893" height="778" alt="Asrama Kampung Qur’an Al Muawanah dengan atap lengkung" fetchpriority="high"></div>
-      <img class="santri" src="assets/santri.webp" width="900" height="752" alt="Dua santri tersenyum, satu membawa laptop dan satu memeluk mushaf">
-    </div>
+  <img class="h-langit" src="assets/langit.jpg" alt="" width="1600" height="1050">
+  <h1 id="judul"><span>Generasi <span>Qur’ani,</span></span> <span>pemimpin</span> <span>masa depan</span></h1>
+  <img class="h-pondok" src="assets/pondok-siang.webp" width="1326" height="900" alt="Deretan asrama berdinding kayu merah di tepi halaman rumput Kampung Qur’an Al Muawanah" fetchpriority="high">
+  <div class="h-gelap"></div>
+  <img class="h-santri" src="assets/santri.webp" width="900" height="752" alt="Dua santri tersenyum, satu membawa laptop dan satu memeluk mushaf">
+  <div class="h-bawah">
+    <p>{{NAME}}. Sekolah berasrama khusus putra, tingkat SMP dan SMA, di Kota Metro, Lampung.</p>
+    <div class="aksi"><a class="tbl tbl-emas" data-magnet href="#daftar">Daftar santri baru</a><a class="tbl tbl-kaca" href="{{WA}}" target="_blank" rel="noopener">{{WA_ICON}}Tanya panitia</a></div>
+    <p class="hero-status" id="status">Pendaftaran tahun ajaran 2027/2028</p>
   </div>
 </section>
 
-<section class="gerbang" aria-label="Selamat datang di pondok">
-  <div class="gerbang-tetap">
-    <picture class="gerbang-foto"><source media="(max-width:700px)" srcset="assets/asrama-tall.jpg"><img src="assets/asrama-1600.jpg" width="1600" height="900" alt="Deretan asrama berdinding kayu merah di tepi halaman rumput"></picture>
-    <div class="gerbang-teks">
-      <h2>Selamat datang di Kampung Qur’an</h2>
-      <p>Lima bekal yang dibawa pulang setiap santri: Qur’an, akhlak, ilmu, keterampilan, dan kepemimpinan.</p>
-    </div>
-  </div>
+<section class="angka" id="tentang" aria-label="Sekilas pondok">
+  <h2 class="visi">Mendidik generasi Qur’ani yang kokoh imannya, mulia akhlaknya, terampil, dan mandiri.</h2>
+  <ul>
+    <li><b data-hitung="15">15</b><span>juz target hafalan, bertahap sesuai kemampuan</span></li>
+    <li><b data-hitung="3">3</b><span>kali halaqah Al Qur’an setiap hari</span></li>
+    <li><b data-hitung="10">10</b><span>santri saja untuk setiap satu musyrif</span></li>
+    <li><b data-hitung="6">6</b><span>keterampilan masa depan di Santri Next</span></li>
+  </ul>
 </section>
 
-<section class="tentang" id="tentang" aria-labelledby="h-visi">
-  <div class="bungkus">
-    <h2 id="h-visi" class="visi">Mendidik generasi Qur’ani yang kokoh imannya, mulia akhlaknya, terampil, dan mandiri.</h2>
-    <div class="tentang-dua">
-      <figure class="kutip">
-        <blockquote>Di pondok, bukan hanya belajar ilmu. Tapi juga belajar mengatur waktu, menjaga diri, bertanggung jawab, berteman, dan menjadi pribadi yang mandiri.</blockquote>
-        <figcaption><b>Ust. H. Syamsul Maarif, Lc</b>Mudir Ma’had</figcaption>
-      </figure>
-      <div class="misi"><h3>Misi pondok</h3><ul>{{MISI}}</ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="unggul" id="keunggulan" aria-labelledby="h-unggul">
-  <div class="bungkus">
-    <div class="unggul-kiri">
-      <h2 id="h-unggul">Yang kami pegang setiap hari</h2>
-      <div class="jendela"><img src="assets/foto-halaqah.jpg" width="600" height="800" alt="Santri halaqah Al Qur’an bersama ustadz" loading="lazy"></div>
-    </div>
-    <ul class="unggul-daftar">{{WHY}}</ul>
-  </div>
-</section>
+<section class="alasan" id="alasan" aria-label="Kehidupan di pondok"><div class="als-tetap">{{ALASAN}}</div></section>
 
 <section class="next" id="keterampilan" aria-labelledby="h-next">
-  <div class="bungkus">
-    <div class="next-atas">
-      <h2 id="h-next">Santri Next: 6 skills for the future</h2>
-      <p>Kurikulum pembelajaran untuk santri yang beriman, berilmu, berkarakter, dan berdampak.</p>
+  <div class="next-tetap">
+    <img class="next-latar" src="assets/pondok-malam.webp" alt="" loading="lazy">
+    <div class="next-jalur">
+      <header><h2 id="h-next">Santri Next</h2><p>Six skills for the future. Kurikulum untuk santri yang beriman, berilmu, berkarakter, dan berdampak.</p></header>
+      {{SKILLS}}
     </div>
-    <div class="ket-kisi" data-sorot>{{SKILLS}}</div>
+    <div class="next-maju" aria-hidden="true"><i></i></div>
   </div>
+</section>
+
+{{SOROTAN}}
+
+<section class="umroh" aria-labelledby="h-umroh">
+  <h2 id="h-umroh">Hafal 30 juz, umroh gratis</h2>
+  <p>Reward dari pondok bagi santri yang mampu menyelesaikan hafalan 30 juz.</p>
 </section>
 
 <section class="program" id="program" aria-labelledby="h-program">
-  <div class="bungkus">
-    <div class="program-kiri">
-      <h2 id="h-program">Enam program, berjalan bersama pelajaran formal</h2>
-      <div class="ekskul"><h3>Ekstrakurikuler</h3><p>Beladiri Tapak Suci, pramuka, berkebun dan beternak, serta futsal sebagai pilihan.</p></div>
-      <div class="umroh" data-miring><b>Umroh gratis</b><p>Reward bagi santri yang mampu menyelesaikan hafalan 30 juz.</p></div>
-    </div>
-    <div class="buka">{{PROGS}}</div>
+  <div class="program-kiri">
+    <h2 id="h-program">Enam program, berjalan bersama pelajaran formal</h2>
+    <p><b>Pendidikan dan ijazah formal</b>Persiapan intensif ujian TKA dan persiapan melanjutkan ke perguruan tinggi terbaik.</p>
+    <p><b>Ekstrakurikuler</b>Beladiri Tapak Suci, pramuka, berkebun dan beternak, serta futsal sebagai pilihan.</p>
   </div>
+  <div class="buka">{{PROGS}}</div>
 </section>
 
 <section class="sehari" id="sehari" aria-labelledby="h-sehari">
   <div class="sehari-tetap">
-    <div class="bungkus">
-      <div class="sehari-atas"><h2 id="h-sehari">Sehari di pondok</h2><button type="button" class="tbl tbl-putih kecil" id="jam-kini">Lihat jam sekarang</button></div>
-      <div class="langit" aria-hidden="true">
-        <div class="langit-malam"></div><div class="bintang"></div><div class="surya"></div><div class="bulan"></div>
-        <svg class="rumah" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
-          <path class="jauh" d="M0 300V214L96 118L192 214V300ZM620 300V190L720 96L820 190V300Z"/>
-          <g id="asrama"></g>
-          <path class="rumput" d="M0 276C200 262 600 262 800 276V300H0Z"/>
-        </svg>
-      </div>
-      <div class="sehari-kini" aria-hidden="true"><p class="jam"></p><p class="giat"></p><p class="lalu"></p></div>
+    <div class="s-langit" aria-hidden="true"><div class="bintang"></div><div class="surya"></div><div class="bulan"></div></div>
+    <div class="s-pondok" aria-hidden="true"><img class="s-siang" src="assets/pondok-siang.webp" alt="" loading="lazy"><img class="s-senja" src="assets/pondok-senja.webp" alt="" loading="lazy"><img class="s-malam" src="assets/pondok-malam.webp" alt="" loading="lazy"></div>
+    <div class="s-atas"><h2 id="h-sehari">Sehari di pondok</h2><button type="button" class="tbl tbl-kaca kecil" id="jam-kini">Lihat jam sekarang</button></div>
+    <div class="s-bawah">
+      <p class="jam" aria-hidden="true"></p>
+      <div class="s-ket" aria-hidden="true"><p class="giat"></p><p class="lalu"></p></div>
       <label class="geser-jam"><span class="sr">Geser untuk memilih jam</span><input type="range" min="0" max="17" step="1" value="0"></label>
     </div>
   </div>
-  <details class="jadwal"><summary>Jadwal lengkap dalam satu daftar</summary><ol>{{DAILY}}</ol></details>
 </section>
+<details class="jadwal"><summary>Lihat jadwal lengkap</summary><ol>{{DAILY}}</ol></details>
 
-<section class="galeri" id="galeri" aria-labelledby="h-galeri">
-  <div class="bungkus"><h2 id="h-galeri">Suasana pondok</h2><a class="taut" href="https://www.instagram.com/muawanah.official" target="_blank" rel="noopener">Foto terbaru di Instagram</a></div>
-  <div class="rel" tabindex="0" role="group" aria-label="Galeri foto, geser ke samping">{{GALLERY}}</div>
+<section class="mudir" aria-label="Pesan Mudir">
+    <blockquote>Di pondok, bukan hanya belajar ilmu. Tapi juga belajar mengatur waktu, menjaga diri, bertanggung jawab, berteman, dan menjadi pribadi yang mandiri.</blockquote>
+    <p><b>Ust. H. Syamsul Maarif, Lc</b>Mudir Ma’had</p>
+    <div class="misi"><h3>Misi pondok</h3><ul>{{MISI}}</ul></div>
 </section>
 
 <section class="biaya" id="biaya" aria-labelledby="h-biaya">
@@ -202,7 +172,7 @@
 
 <section class="daftar" id="daftar" aria-labelledby="h-daftar">
   <div class="bungkus">
-    <h2 id="h-daftar">Daftar santri baru</h2>
+    <h2 id="h-daftar">Daftar santri baru 2027/2028</h2>
     <ol class="gelombang" aria-label="Jadwal gelombang pendaftaran">{{WAVES}}</ol>
     <div class="alur">
       <div class="alur-pilih">
@@ -229,28 +199,23 @@
 <section class="tanya" id="tanya" aria-labelledby="h-tanya">
   <div class="bungkus"><h2 id="h-tanya">Yang sering ditanyakan orang tua</h2><div class="buka">{{FAQ}}</div></div>
 </section>
-
-<section class="kunjung" aria-labelledby="h-kunjung">
-  <div class="bungkus">
-    <div class="jendela"><img src="assets/foto-gedung.jpg" width="599" height="900" alt="Gedung pondok beratap segitiga" loading="lazy"></div>
-    <div>
-      <h2 id="h-kunjung">Datang dan lihat sendiri</h2>
-      <p>Jl. Dewi Sartika No. 29, Banjarsari, Metro Utara, Kota Metro, Lampung</p>
-      <a class="tbl tbl-emas" data-magnet href="{{MAPS}}" target="_blank" rel="noopener">Buka petunjuk arah</a>
-      <div class="app" id="aplikasi"><h3>Sudah jadi keluarga pondok?</h3><p>Ustadz, pengurus, dan wali santri masuk ke aplikasi MuawanahQu dengan akun dari pondok.</p><a class="taut" href="{{LOGIN}}">Masuk ke MuawanahQu</a></div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="kaki">
-  <div class="bungkus">
-    <div class="kaki-nama"><img src="assets/logo.png" alt="" width="64" height="64" loading="lazy"><p><b>{{NAME}}</b>Di bawah Yayasan Wakaf Hartati Suyoko<br>Nomor Statistik Pesantren (NSP) 510218720045</p></div>
+  <div class="kaki-foto" aria-hidden="true"><img src="assets/pondok-senja.webp" alt="" loading="lazy"></div>
+  <div class="kaki-ajak">
+    <h2>Datang dan lihat sendiri</h2>
+    <p>Jl. Dewi Sartika No. 29, Banjarsari, Metro Utara, Kota Metro, Lampung</p>
+    <a class="tbl tbl-emas" data-magnet href="{{MAPS}}" target="_blank" rel="noopener">Buka petunjuk arah</a>
+  </div>
+  <div class="kaki-bawah">
+    <div class="kaki-nama"><img src="assets/logo.png" alt="" width="60" height="60" loading="lazy"><p><b>{{NAME}}</b>Di bawah Yayasan Wakaf Hartati Suyoko<br>Nomor Statistik Pesantren (NSP) 510218720045</p></div>
     <ul>
       <li><a href="{{WA}}" target="_blank" rel="noopener">WhatsApp 0812 4425 4425</a></li>
       <li><a href="https://www.instagram.com/muawanah.official" target="_blank" rel="noopener">Instagram @muawanah.official</a></li>
       <li><a href="https://www.tiktok.com/@muawanah.id" target="_blank" rel="noopener">TikTok @muawanah.id</a></li>
       <li><a href="https://www.facebook.com/muawanah.official/" target="_blank" rel="noopener">Facebook Kampung Qur’an Al Muawanah</a></li>
+      <li id="aplikasi"><a href="{{LOGIN}}">Masuk ke aplikasi MuawanahQu</a></li>
     </ul>
     <p class="hak">© <span id="tahun">2026</span> Kampung Qur’an Al Muawanah</p>
   </div>
@@ -258,8 +223,6 @@
 
 <div class="bawah" id="bawah"><a class="tbl tbl-emas" href="#daftar">Daftar</a><a class="tbl tbl-tipis" href="{{WA}}" target="_blank" rel="noopener">{{WA_ICON}}WhatsApp</a></div>
 <button type="button" class="naik" id="naik" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
-<div class="kursor" aria-hidden="true">Geser</div>
-<dialog class="lihat" aria-label="Foto pondok"><img alt=""><p></p><button type="button" class="tbl tbl-putih kecil">Tutup</button></dialog>
 <div class="kabar" role="status" aria-live="polite"></div>
 
 <script src="assets/pustaka/gsap.min.js" defer></script>

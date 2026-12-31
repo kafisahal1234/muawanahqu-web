@@ -68,20 +68,23 @@ waves = [
  ("Gelombang 3", "Mulai 1 April 2027 sampai kuota terpenuhi", "2027-04-01", ""),
 ]
 
-gallery = [
- ("asrama-1600.jpg", 1600, 900, "Asrama dua lantai dan halaman rumput pondok", "Asrama dan halaman"),
- ("foto-halaqah.jpg", 600, 800, "Santri halaqah Al Qur’an bersama ustadz", "Halaqah Qur’an"),
- ("foto-gedung.jpg", 599, 900, "Gedung berbentuk segitiga dengan dinding bata", "Gedung pondok"),
- ("foto-santri.jpg", 675, 900, "Foto bersama santri di halaman pondok", "Kebersamaan santri"),
- ("foto-tadarus.jpg", 612, 900, "Santri tadarus bersama di aula", "Tadarus bersama"),
-]
-
 misi = [
  "Menumbuhkan kecintaan kepada Al Qur’an melalui interaksi, membaca, menghafal, dan mentadabburi dengan metode dan suasana yang menyenangkan.",
  "Menanamkan keimanan yang kokoh melalui kajian, diskusi, dan praktik keseharian.",
  "Mendidik akhlak Qur’ani melalui pendidikan dan pembiasaan adab Islami.",
  "Mengajarkan kemandirian dan keterampilan hidup, sehingga santri siap berperan dan berkontribusi bagi kehidupan.",
 ]
+
+# Layar terkunci: foto berganti, isinya diambil dari daftar "why" (nomor urutnya).
+alasan = [
+ ("Dekat dengan Al Qur’an, tiga kali sehari", [0], "foto-halaqah.jpg", "Santri halaqah Al Qur’an bersama ustadz"),
+ ("Adab dan ibadah yang jadi kebiasaan", [1, 2], "foto-tadarus.jpg", "Santri tadarus bersama di aula"),
+ ("Satu musyrif untuk sepuluh santri", [4], "foto-santri.jpg", "Foto bersama santri di halaman pondok"),
+ ("Rumah yang asri dan menenangkan", [5], "foto-gedung.jpg", "Gedung pondok beratap segitiga"),
+]
+
+# Sorotan dari Instagram: isi (berkas di assets/ig/, keterangan, tautan postingan). Kosong = bagiannya tidak tampil.
+sorotan = []
 
 faq = [
  ("Apakah pondok menerima santri putri?", "Belum. Kampung Qur’an Al Muawanah khusus putra, untuk tingkat SMP dan SMA."),
@@ -96,7 +99,13 @@ WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path
 def rp(v): return int(v.replace('.', ''))
 def titik(n): return f"{n:,}".replace(',', '.')
 
-why_html = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in why)
+alasan_html = "".join(
+  f'<article class="als"><div class="als-foto"><img src="assets/{f}" alt="{E(alt)}" loading="lazy"></div><div class="als-teks"><h3>{E(j)}</h3>'
+  + "".join(f'<p>{E(why[i][1])}</p>' for i in idx) + '</div></article>' for j, idx, f, alt in alasan)
+def media(f, ket, url):
+    isi = (f'<video src="assets/ig/{f}" muted loop playsinline preload="none"></video>' if f.endswith('.mp4') else f'<img src="assets/ig/{f}" alt="{E(ket)}" loading="lazy">')
+    return f'<a class="srt" href="{url}" target="_blank" rel="noopener">{isi}<span>{E(ket)}</span></a>'
+sorotan_html = ('<section class="sorotan" id="sorotan"><h2>Dari Instagram pondok</h2><div class="srt-rel">' + "".join(media(*x) for x in sorotan) + '</div></section>') if sorotan else ''
 skills_html = "".join(
   f'<article class="ket"><h3>{E(a)}</h3><p class="ket-sub">{E(b)}</p><p>{E(c)}</p><p class="ket-isi">{E(d)}</p></article>'
   for a, b, c, d in skills)
@@ -123,9 +132,6 @@ for k, judul, ket in kelompok:
 
 waves_html = "".join(
   f'<li data-start="{s}" data-end="{e}"><b>{E(n)}</b><span>{E(d)}</span><em></em></li>' for n, d, s, e in waves)
-gal_html = "".join(
-  f'<button type="button" class="foto" data-src="assets/{f}" style="--r:{w}/{h}"><img src="assets/{f}" width="{w}" height="{h}" alt="{E(a)}" loading="lazy" draggable="false"><span>{E(cap)}</span></button>'
-  for f, w, h, a, cap in gallery)
 misi_html = "".join(f'<li>{E(m)}</li>' for m in misi)
 faq_html = "".join(f'<details><summary><h3>{E(q)}</h3><i aria-hidden="true"></i></summary><div class="isi"><p>{E(a)}</p></div></details>' for q, a in faq)
 
@@ -134,8 +140,8 @@ AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def versi(f): return f + '?v=' + hashlib.md5(open(os.path.join(AKAR, f), 'rb').read()).hexdigest()[:8]
 
 tpl = open(sys.argv[2], encoding='utf-8').read()
-for k, v in dict(WHY=why_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
-                 WAVES=waves_html, GALLERY=gal_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
+for k, v in dict(ALASAN=alasan_html, SOROTAN=sorotan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
+                 WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
                  LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
                  CSS=versi('assets/situs.css'), JS=versi('assets/situs.js')).items():
     tpl = tpl.replace('{{' + k + '}}', v)
