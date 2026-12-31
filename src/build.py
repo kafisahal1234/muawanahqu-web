@@ -1,4 +1,4 @@
-# Builds /home/user/site/index.html from the data below.
+# Membuat index.html dari data di bawah: python3 src/build.py index.html src/template.html
 # Sources: PSB 2027/2028 site (kampungquran-almuawanah.github.io/Penerimaan-Santri-Baru),
 # PSB posters, and the older brochure in Drive (visi, misi, NSP) where marked.
 import html, sys
@@ -9,6 +9,9 @@ NAME = "Pondok Tahfidz Modern Kampung Qur’an Al Muawanah"
 WA = "https://wa.me/6281244254425?text=Assalamu%27alaikum%2C%20saya%20ingin%20info%20pendaftaran%20santri%20baru%202027%2F2028%20di%20Kampung%20Qur%E2%80%99an%20Al%20Muawanah."
 MAPS = "https://maps.app.goo.gl/Yxapsngdo9kkM5Si6"
 LOGIN = "https://login.muawanahqu.com"
+# Formulir pendaftaran. Setelah daftarsma.muawanahqu.com dan daftarsmp.muawanahqu.com tayang, ganti di sini saja.
+DAFTAR_SMP = "https://forms.gle/AkTvX7s13X53ooo36"
+DAFTAR_SMA = "https://forms.gle/hLY6BQSMuq8QKuai8"
 
 why = [
  ("Fokus pembelajaran Al Qur’an", "Halaqah Al Qur’an 3x sehari, diawali tahsinut tilawah dilanjutkan tahfizhul Qur’an dengan target bertahap sesuai kemampuan."),
@@ -66,11 +69,11 @@ waves = [
 ]
 
 gallery = [
- ("asrama-900.jpg", "Asrama dua lantai dan halaman rumput pondok", "Asrama dan halaman pondok", "big"),
- ("foto-gedung.jpg", "Gedung berbentuk segitiga dengan dinding bata", "Gedung pondok", ""),
- ("foto-halaqah.jpg", "Santri halaqah Al Qur’an bersama ustadz", "Halaqah Qur’an", ""),
- ("foto-santri.jpg", "Foto bersama santri di halaman pondok", "Kebersamaan santri", ""),
- ("foto-tadarus.jpg", "Santri tadarus bersama di aula", "Tadarus bersama", ""),
+ ("asrama-1600.jpg", 1600, 900, "Asrama dua lantai dan halaman rumput pondok", "Asrama dan halaman"),
+ ("foto-halaqah.jpg", 600, 800, "Santri halaqah Al Qur’an bersama ustadz", "Halaqah Qur’an"),
+ ("foto-gedung.jpg", 599, 900, "Gedung berbentuk segitiga dengan dinding bata", "Gedung pondok"),
+ ("foto-santri.jpg", 675, 900, "Foto bersama santri di halaman pondok", "Kebersamaan santri"),
+ ("foto-tadarus.jpg", 612, 900, "Santri tadarus bersama di aula", "Tadarus bersama"),
 ]
 
 misi = [
@@ -80,30 +83,61 @@ misi = [
  "Mengajarkan kemandirian dan keterampilan hidup, sehingga santri siap berperan dan berkontribusi bagi kehidupan.",
 ]
 
-CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+faq = [
+ ("Apakah pondok menerima santri putri?", "Belum. Kampung Qur’an Al Muawanah khusus putra, untuk tingkat SMP dan SMA."),
+ ("SPP sudah termasuk apa saja?", "SPP Rp 1.450.000 per bulan sudah mencakup biaya pendidikan, asrama, makan 3x sehari, dan laundry full service."),
+ ("Berapa target hafalannya?", "Program Al Qur’an Excellence menargetkan hafal 15 juz, dengan target bertahap sesuai kemampuan santri. Santri yang menyelesaikan 30 juz mendapat reward umroh gratis."),
+ ("Apakah santri mendapat ijazah formal?", "Ya. Santri mengikuti pendidikan formal dan mendapat ijazah, dengan persiapan intensif ujian TKA."),
+ ("Bolehkah berkunjung dulu sebelum mendaftar?", "Silakan. Hubungi panitia lewat WhatsApp 0812 4425 4425 untuk mengatur rencana kunjungan."),
+]
+
 WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4z"/></svg>'
+
+def rp(v): return int(v.replace('.', ''))
+def titik(n): return f"{n:,}".replace(',', '.')
 
 why_html = "".join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in why)
 skills_html = "".join(
-  f'<article class="skill"><span class="sn">{i+1}</span><h3>{E(a)}</h3><p class="st">{E(b)}</p><p>{E(c)}</p><p class="hl">{E(d)}</p></article>'
-  for i, (a, b, c, d) in enumerate(skills))
-progs_html = "".join(
-  f'<article class="pg"><h3>{E(a)}</h3><p>{E(b)}</p>' + (f'<p class="tg">{E(c)}</p>' if c else '') + '</article>'
-  for a, b, c in progs)
-daily_html = "".join(f'<li><time>{E(t)}</time><span>{E(a)}</span></li>' for t, a in daily)
-fees_html = "".join(f'<tr><td>{E(n)}</td><td class="r">Rp {E(v)}</td><td>{E(k)}</td></tr>' for n, v, k in fees)
+  f'<article class="ket"><h3>{E(a)}</h3><p class="ket-sub">{E(b)}</p><p>{E(c)}</p><p class="ket-isi">{E(d)}</p></article>'
+  for a, b, c, d in skills)
+
+def program(i, a, b, c):
+    ket, _, isi = b.partition(': ')
+    butir = "".join(f'<li>{E(x[:1].upper() + x[1:])}</li>' for x in isi.rstrip('.').split(', '))
+    t = f'<p class="target">{E(c)}</p>' if c else ''
+    return (f'<details name="program"{" open" if i == 0 else ""}><summary><h3>{E(a)}</h3><i aria-hidden="true"></i></summary>'
+            f'<div class="isi"><p>{E(ket)}.</p><ul>{butir}</ul>{t}</div></details>')
+progs_html = "".join(program(i, *p) for i, p in enumerate(progs))
+
+def menit(t):
+    j, m = t.split(' ')[0].split('.'); return int(j) * 60 + int(m)
+daily_html = "".join(f'<li data-m="{menit(t)}"><time>{E(t)}</time><span>{E(a)}</span></li>' for t, a in daily)
+
+kelompok = [("Per bulan", "Per bulan", "Dibayar setiap bulan"), ("1 tahun", "Untuk 1 tahun", "Berlaku satu tahun"), ("3 tahun", "Untuk 3 tahun", "Berlaku tiga tahun")]
+fees_html = ""
+for k, judul, ket in kelompok:
+    isi = [f for f in fees if f[2] == k]
+    baris = "".join(f'<tr><th scope="row">{E(n)}</th><td>{E(v)}</td></tr>' for n, v, _ in isi)
+    fees_html += (f'<section class="biaya-k"><h3>{judul}</h3><p class="jml">Rp {titik(sum(rp(f[1]) for f in isi))}</p>'
+                  f'<table><caption class="sr">{ket}</caption><tbody>{baris}</tbody></table></section>')
+
 waves_html = "".join(
-  f'<li data-start="{s}" data-end="{e}"><p class="n">{E(n)}</p><p class="d">{E(d)}</p><span class="s">Akan dibuka</span></li>'
-  for n, d, s, e in waves)
+  f'<li data-start="{s}" data-end="{e}"><b>{E(n)}</b><span>{E(d)}</span><em></em></li>' for n, d, s, e in waves)
 gal_html = "".join(
-  f'<figure class="{c}"><img src="assets/{f}" alt="{E(a)}" loading="lazy"><figcaption>{E(cap)}</figcaption></figure>'
-  for f, a, cap, c in gallery)
+  f'<button type="button" class="foto" data-src="assets/{f}" style="--r:{w}/{h}"><img src="assets/{f}" width="{w}" height="{h}" alt="{E(a)}" loading="lazy" draggable="false"><span>{E(cap)}</span></button>'
+  for f, w, h, a, cap in gallery)
 misi_html = "".join(f'<li>{E(m)}</li>' for m in misi)
+faq_html = "".join(f'<details><summary><h3>{E(q)}</h3><i aria-hidden="true"></i></summary><div class="isi"><p>{E(a)}</p></div></details>' for q, a in faq)
+
+import hashlib, os
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def versi(f): return f + '?v=' + hashlib.md5(open(os.path.join(AKAR, f), 'rb').read()).hexdigest()[:8]
 
 tpl = open(sys.argv[2], encoding='utf-8').read()
 for k, v in dict(WHY=why_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
-                 WAVES=waves_html, GALLERY=gal_html, MISI=misi_html, NAME=NAME, WA=WA, MAPS=MAPS,
-                 LOGIN=LOGIN, CHECK=CHECK, WA_ICON=WA_ICON).items():
+                 WAVES=waves_html, GALLERY=gal_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
+                 LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
+                 CSS=versi('assets/situs.css'), JS=versi('assets/situs.js')).items():
     tpl = tpl.replace('{{' + k + '}}', v)
 assert '{{' not in tpl
 open(OUT, 'w', encoding='utf-8').write(tpl)
