@@ -1,9 +1,8 @@
-# Membuat index.html dari data di bawah: python3 src/build.py index.html src/template.html
+# Membuat semua halaman dari data di bawah: python3 src/build.py
 # Sources: PSB 2027/2028 site (kampungquran-almuawanah.github.io/Penerimaan-Santri-Baru),
 # PSB posters, and the older brochure in Drive (visi, misi, NSP) where marked.
-import html, sys
+import html
 
-OUT = sys.argv[1]
 E = html.escape
 NAME = "Pondok Tahfidz Modern Kampung Qur’an Al Muawanah"
 WA = "https://wa.me/6281244254425?text=Assalamu%27alaikum%2C%20saya%20ingin%20info%20pendaftaran%20santri%20baru%202027%2F2028%20di%20Kampung%20Qur%E2%80%99an%20Al%20Muawanah."
@@ -89,7 +88,7 @@ sorotan = []
 faq = [
  ("Apakah pondok menerima santri putri?", "Belum. Kampung Qur’an Al Muawanah khusus putra, untuk tingkat SMP dan SMA."),
  ("SPP sudah termasuk apa saja?", "SPP Rp 1.450.000 per bulan sudah mencakup biaya pendidikan, asrama, makan 3x sehari, dan laundry full service."),
- ("Berapa target hafalannya?", "Program Al Qur’an Excellence menargetkan hafal 15 juz, dengan target bertahap sesuai kemampuan santri. Santri yang menyelesaikan 30 juz mendapat reward umroh gratis."),
+ ("Berapa target hafalannya?", "Program Al Qur’an Excellence di tingkat SMA menargetkan hafal 15 juz, dengan target bertahap sesuai kemampuan santri. Santri yang menyelesaikan 30 juz mendapat reward umroh gratis."),
  ("Apakah santri mendapat ijazah formal?", "Ya. Santri mengikuti pendidikan formal dan mendapat ijazah, dengan persiapan intensif ujian TKA."),
  ("Bolehkah berkunjung dulu sebelum mendaftar?", "Silakan. Hubungi panitia lewat WhatsApp 0812 4425 4425 untuk mengatur rencana kunjungan."),
 ]
@@ -140,20 +139,46 @@ misi_html = "".join(f'<li><h3>{E(j)}</h3><p>{E(m)}</p></li>' for j, m in misi)
 faq_html = "".join(f'<details><summary><h3>{E(q)}</h3><i aria-hidden="true"></i></summary><div class="isi"><p>{E(a)}</p></div></details>' for q, a in faq)
 
 brosur = [("smp", "Brosur SMP", 2, 1600, 1131), ("sma", "Brosur SMA", 2, 1600, 1130), ("biaya", "Rincian biaya", 1, 1130, 1600)]
-brosur_html = "".join(
+brosur_html = lambda *mau: "".join(
   f'<a href="assets/brosur/brosur-{k}.pdf" data-brosur="{k}" data-hal="{n}"><img src="assets/brosur/{k}-kecil.webp" width="{w}" height="{h}" alt="" loading="lazy"><b>{j}</b></a>'
-  for k, j, n, w, h in brosur)
+  for k, j, n, w, h in brosur if not mau or k in mau)
 
 import hashlib, os
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def versi(f): return f + '?v=' + hashlib.md5(open(os.path.join(AKAR, f), 'rb').read()).hexdigest()[:8]
 
-tpl = open(sys.argv[2], encoding='utf-8').read()
-for k, v in dict(ALASAN=alasan_html, SOROTAN=sorotan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
-                 WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
-                 LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON, BROSUR=brosur_html,
-                 CSS=versi('assets/situs.css'), JS=versi('assets/situs.js')).items():
-    tpl = tpl.replace('{{' + k + '}}', v)
-assert '{{' not in tpl
-open(OUT, 'w', encoding='utf-8').write(tpl)
-print('ok', len(tpl))
+baca = lambda f: open(os.path.join(AKAR, 'src', f), encoding='utf-8').read()
+# Halaman: berkas -> (judul, keterangan, bagian yang tampil berurutan, kaki dengan ajakan berkunjung)
+NAMA = "Kampung Qur’an Al Muawanah"
+halaman = {
+ 'index': (f"{NAMA} | MuawanahQu", "Website resmi Kampung Qur’an Al Muawanah (MuawanahQu), pondok tahfidz modern putra tingkat SMP dan SMA di Metro, Lampung. Visi misi, program, biaya, dan pendaftaran santri baru 2027/2028.",
+           ['pembuka', 'visi', 'tingkat', 'film', 'angka', 'umroh', 'ajakhidup'], True),
+ 'smp': (f"SMP Tahfidz | {NAMA}", "SMP tahfidz putra di Metro, Lampung, untuk lulusan SD atau MI: halaqah Al Qur’an tiga kali sehari, pendidikan formal, dan kurikulum Santri Next.", ['kepala-smp', 'next', 'bekal-smp', 'ajak-smp'], False),
+ 'sma': (f"SMA Tahfidz | {NAMA}", "SMA tahfidz putra di Metro, Lampung, untuk lulusan SMP atau MTs: enam program, target hafal 15 juz, dan persiapan kuliah.", ['kepala-sma', 'program', 'ajak-sma'], False),
+ 'kehidupan': (f"Kehidupan di pondok | {NAMA}", "Halaqah, adab, pendampingan musyrif, dan jadwal harian santri Kampung Qur’an Al Muawanah dari tahajud sampai istirahat.", ['kepala-kehidupan', 'alasan', 'sehari'], True),
+ 'biaya': (f"Biaya pendidikan 2027/2028 | {NAMA}", "Rincian biaya pendidikan Kampung Qur’an Al Muawanah tahun ajaran 2027/2028: SPP per bulan, biaya satu tahun, dan biaya tiga tahun.", ['biaya', 'ajak-biaya'], False),
+ 'daftar': (f"Daftar santri baru 2027/2028 | {NAMA}", "Cara mendaftar santri baru SMP dan SMA Kampung Qur’an Al Muawanah 2027/2028, jadwal gelombang, brosur, dan tanya jawab.", ['daftar', 'tanya'], False),
+}
+# tautan lama ke bagian di beranda diarahkan ke halaman barunya
+PINDAH = """<script>(h=>{h=({keterampilan:'smp',program:'sma',alasan:'kehidupan',sehari:'kehidupan#sehari',biaya:'biaya',daftar:'daftar',brosur:'daftar#brosur',tanya:'daftar#tanya'})[h];if(h)location.replace(h)})(location.hash.slice(1))</script>
+<link rel="preload" href="assets/video/quran.webp" as="image">
+"""
+isi = dict(ALASAN=alasan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
+           WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
+           LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
+           BROSUR=brosur_html(), BROSUR_SMP=brosur_html('smp'), BROSUR_SMA=brosur_html('sma'), BROSUR_BIAYA=brosur_html('biaya'),
+           CSS=versi('assets/situs.css'), JS=versi('assets/situs.js'))
+for nama, (judul, ket, bagian, ajak) in halaman.items():
+    beranda = nama == 'index'
+    badan = "\n".join(baca(f'bagian/{b}.html') for b in bagian) + (sorotan_html if nama == 'kehidupan' else '')
+    t = baca('kerangka.html')
+    for k, v in dict(ISI=badan, KAKI_AJAK=baca('bagian/kaki-ajak.html') if ajak else '', KAKI='' if ajak else ' kaki-ringkas', JUDUL=E(judul), KET=E(ket),
+                     ALAMAT='' if beranda else nama, HAL='beranda' if beranda else nama, PADAT='' if beranda else ' turun-gulir padat', KHUSUS=PINDAH if beranda else '', **isi).items():
+        t = t.replace('{{' + k + '}}', v)
+    assert '{{' not in t, t[t.index('{{'):][:40]
+    t = t.replace(f'data-hal="{"beranda" if beranda else nama}"', 'aria-current="page"')
+    import re; t = re.sub(r' data-hal="\w+"', '', t)
+    open(os.path.join(AKAR, nama + '.html'), 'w', encoding='utf-8').write(t)
+    print(nama, len(t))
+open(os.path.join(AKAR, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + "".join(f'  <url><loc>https://muawanahqu.com/{"" if n == "index" else n}</loc></url>\n' for n in halaman) + '</urlset>\n')

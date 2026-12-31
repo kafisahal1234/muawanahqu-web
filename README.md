@@ -2,8 +2,8 @@
 
 Halaman depan Pondok Tahfidz Modern Kampung Qur’an Al Muawanah (MuawanahQu), dilayani lewat GitHub Pages.
 
-- `index.html` dibuat dari `src/template.html` dan data di `src/build.py`:
-  `python3 src/build.py index.html src/template.html`
+- Halamannya: Beranda (`index`), `smp`, `sma`, `kehidupan`, `biaya`, `daftar`. Semua dibuat oleh `python3 src/build.py` dari kerangka `src/kerangka.html`, potongan `src/bagian/`, dan data di `src/build.py` (daftar `halaman`). Jangan mengubah berkas `.html` di akar dengan tangan.
+- Alamatnya tanpa `.html` (muawanahqu.com/smp), dilayani begitu oleh GitHub Pages.
 - Tampilan di `assets/situs.css`, gerakan di `assets/situs.js`. Setelah mengubahnya, jalankan perintah di atas lagi supaya nomor berkasnya ikut baru.
 - Alamat formulir SMP dan SMA: `DAFTAR_SMP` dan `DAFTAR_SMA` di `src/build.py`.
 - Pustaka di `assets/pustaka/`: GSAP (lisensi gratis GSAP) dan Lenis (MIT). Huruf Source Serif 4 dan Plus Jakarta Sans (OFL).
