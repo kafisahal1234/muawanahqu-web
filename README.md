@@ -6,7 +6,8 @@ Halaman depan Pondok Tahfidz Modern Kampung Qur’an Al Muawanah (MuawanahQu), d
   `python3 src/build.py index.html src/template.html`
 - Tampilan di `assets/situs.css`, gerakan di `assets/situs.js`. Setelah mengubahnya, jalankan perintah di atas lagi supaya nomor berkasnya ikut baru.
 - Alamat formulir SMP dan SMA: `DAFTAR_SMP` dan `DAFTAR_SMA` di `src/build.py`.
-- Pustaka di `assets/pustaka/`: GSAP (lisensi gratis GSAP) dan Lenis (MIT). Huruf Sofia Sans (OFL).
+- Pustaka di `assets/pustaka/`: GSAP (lisensi gratis GSAP) dan Lenis (MIT). Huruf Archivo (OFL).
+- Foto dan video Instagram: simpan di `assets/ig/`, lalu isi daftar `sorotan` di `src/build.py`. Selama daftarnya kosong, bagian itu tidak tampil.
 - Aplikasi pondok ada di https://login.muawanahqu.com
 
 Dipasang lewat GitHub Pages (Deploy from a branch: main, / root) dengan domain muawanahqu.com.
