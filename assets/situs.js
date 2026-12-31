@@ -217,7 +217,7 @@
       .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: .09, clearProps: 'clipPath' }, 0)
       .from('.h-bawah>*', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .55);
     if ($('.umroh')) gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
-    ['#h-program', '#h-tanya', '#h-hidup', '.ajak h2', '.kaki-ajak h2'].filter(s => $(s)).forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
+    ['#h-program', '#h-tanya', '#h-cerita', '.ajak h2', '.kaki-ajak h2'].filter(s => $(s)).forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
     if ($('.kaki-foto')) gsap.from('.kaki-foto img', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.kaki', start: 'top bottom', end: 'top top', scrub: true } });
     /* pendaftaran: kartu, langkah, dan brosur muncul bergiliran */
     [['.pilih a', '.pilih'], ['.langkah li:not(:first-child)', '.langkah li:nth-child(2)'], ['.brosur-rak a', '.brosur-rak'], ['.bekal>div', '.bekal']].filter(([, t]) => $(t)).forEach(([s, t]) => gsap.from(s, { y: 44, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 90%', once: true } }));
