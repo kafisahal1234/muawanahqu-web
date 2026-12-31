@@ -1,0 +1,13 @@
+<section class="sehari" id="sehari" aria-labelledby="h-sehari">
+  <div class="sehari-tetap">
+    <div class="s-langit" aria-hidden="true"><div class="bintang"></div><div class="surya"></div><div class="bulan"></div></div>
+    <div class="s-pondok" aria-hidden="true"><img class="s-siang" src="assets/pondok-siang.webp" alt="" loading="lazy"><img class="s-senja" src="assets/pondok-senja.webp" alt="" loading="lazy"><img class="s-malam" src="assets/pondok-malam.webp" alt="" loading="lazy"></div>
+    <div class="s-atas"><h2 id="h-sehari">Sehari di pondok</h2><button type="button" class="tbl tbl-kaca kecil" id="jam-kini">Lihat jam sekarang</button></div>
+    <div class="s-bawah">
+      <p class="jam" aria-hidden="true"></p>
+      <div class="s-ket" aria-hidden="true"><p class="giat"></p><p class="lalu"></p></div>
+      <label class="geser-jam"><span class="sr">Geser untuk memilih jam</span><input type="range" min="0" max="17" step="1" value="0"></label>
+    </div>
+  </div>
+</section>
+<details class="jadwal"><summary>Lihat jadwal lengkap</summary><ol>{{DAILY}}</ol></details>

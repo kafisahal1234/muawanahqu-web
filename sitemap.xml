@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://muawanahqu.com/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
+  <url><loc>https://muawanahqu.com/</loc></url>
+  <url><loc>https://muawanahqu.com/smp</loc></url>
+  <url><loc>https://muawanahqu.com/sma</loc></url>
+  <url><loc>https://muawanahqu.com/kehidupan</loc></url>
+  <url><loc>https://muawanahqu.com/biaya</loc></url>
+  <url><loc>https://muawanahqu.com/daftar</loc></url>
 </urlset>

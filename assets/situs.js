@@ -6,6 +6,8 @@
   const adaGsap = !!(window.gsap && window.ScrollTrigger);
   if (adaGsap) gsap.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
 
+  const hero = $('.hero');
+
   /* gulir halus */
   let lenis = null;
   if (!diam && adaGsap && window.Lenis) {
@@ -16,12 +18,11 @@
   const keY = (y, langsung) => lenis ? lenis.scrollTo(y, langsung ? { immediate: true } : { duration: 1.4 }) : scrollTo({ top: y, behavior: 'auto' });
 
   /* kepala, menu, tombol ke atas */
-  const kepala = $('#kepala'), menu = $('#menu'), garis = $('.garis'), bawah = $('#bawah'), naik = $('#naik'), daftar = $('#daftar');
+  const kepala = $('#kepala'), menu = $('#menu'), garis = $('.garis'), naik = $('#naik'), padat = kepala.classList.contains('padat');
   const saatGulir = () => {
-    const y = scrollY, h = innerHeight, d = daftar.getBoundingClientRect();
-    kepala.classList.toggle('turun-gulir', y > 30);
+    const y = scrollY, h = innerHeight;
+    kepala.classList.toggle('turun-gulir', padat || y > 30);
     naik.classList.toggle('tampil', y > h * 1.5);
-    bawah.classList.toggle('tampil', y > h * .8 && !(d.top < h * .7 && d.bottom > h * .3));
   };
   addEventListener('scroll', saatGulir, { passive: true }); saatGulir();
   naik.onclick = () => keY(0);
@@ -31,13 +32,8 @@
     if (lenis) b ? lenis.stop() : lenis.start();
   };
   garis.onclick = () => bukaMenu(!menu.classList.contains('buka-menu'));
-  const tblTurun = $('.turun>button'), turun = $('.turun'), setTurun = b => tblTurun.setAttribute('aria-expanded', b);
-  tblTurun.onclick = e => { if (!tetikus || e.detail === 0) setTurun(tblTurun.getAttribute('aria-expanded') !== 'true'); };
-  if (tetikus) { turun.onmouseenter = () => setTurun(true); turun.onmouseleave = () => setTurun(false); }
-  turun.addEventListener('focusout', e => { if (!turun.contains(e.relatedTarget)) setTurun(false); });
-  document.addEventListener('click', e => { if (!turun.contains(e.target)) setTurun(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { setTurun(false); if (menu.classList.contains('buka-menu')) { bukaMenu(false); garis.focus(); } } });
-  menu.addEventListener('click', e => { if (e.target.closest('a')) { setTurun(false); if (menu.classList.contains('buka-menu')) bukaMenu(false); } }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (menu.classList.contains('buka-menu')) { bukaMenu(false); garis.focus(); } } });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { if (menu.classList.contains('buka-menu')) bukaMenu(false); } }, true);
   matchMedia('(min-width:1001px)').addEventListener('change', () => bukaMenu(false));
 
   /* gelombang pendaftaran, dihitung menurut tanggal WIB */
@@ -51,7 +47,7 @@
       li.classList.add('kini'); kini = $('b', li).textContent;
       const sisa = end ? Math.round((Date.parse(end) - Date.parse(hari)) / 864e5) : null;
       em.textContent = sisa === 0 ? 'Hari terakhir' : sisa ? `Sedang dibuka, ${sisa} hari lagi` : 'Sedang dibuka';
-      $('#status').textContent = `${kini} tahun ajaran 2027/2028 ${sisa === 0 ? 'ditutup hari ini' : 'sedang dibuka'}`;
+      if ($('#status')) $('#status').textContent = `${kini} tahun ajaran 2027/2028 ${sisa === 0 ? 'ditutup hari ini' : 'sedang dibuka'}`;
     } else em.textContent = 'Belum dibuka';
   });
 
@@ -88,12 +84,12 @@
 
   if (!diam) {
     /* parallax hero: tiap cuplikan bergerak dengan kecepatan berbeda */
-    const hero = $('.hero'), hKlip = $$('.h-klip video'), hIsi = $('.h-isi'), laju = [.12, .3, .18, .38];
-    if (innerWidth > 820) saat(() => { const y = scrollY; if (y > hero.offsetHeight) return; hKlip.forEach((v, i) => v.style.transform = `translateY(${y * laju[i]}px)`); hIsi.style.transform = `translateY(${y * -.12}px)`; });
+    const hKlip = $$('.h-klip video'), hIsi = $('.h-isi'), laju = [.12, .3, .18, .38];
+    if (hero && innerWidth > 820) saat(() => { const y = scrollY; if (y > hero.offsetHeight) return; hKlip.forEach((v, i) => v.style.transform = `translateY(${y * laju[i]}px)`); hIsi.style.transform = `translateY(${y * -.12}px)`; });
 
     /* layar terkunci: foto berikutnya membuka dari bawah, teksnya berganti */
     const alasan = $('.alasan'), als = $$('.als');
-    saat(() => {
+    if (alasan) saat(() => {
       const r = alasan.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight * 1.2) return;
       const p = progres(alasan) * (als.length - .35);
       als.forEach((e, i) => {
@@ -104,11 +100,14 @@
     });
 
     /* gulir ke bawah, isinya berjalan ke samping; latarnya lebih lambat */
-    const next = $('.next'), jalur = $('.next-jalur'), maju = $('.next-maju i'); let jarak = 0;
-    const ukurNext = () => { jarak = Math.max(0, jalur.scrollWidth - innerWidth); next.style.height = innerHeight + jarak + 'px'; };
+    const next = $('.next');
+    if (next) {
+    const jalur = $('.next-jalur'), maju = $('.next-maju i'); let jarak = 0;
+    const ukurNext = () => { jarak = Math.max(0, jalur.scrollWidth - innerWidth); next.style.height = innerHeight + jarak * (innerWidth > 820 ? .8 : .65) + 'px'; };
     ukurNext(); let lebar = innerWidth;
     addEventListener('resize', () => { if (innerWidth !== lebar) { lebar = innerWidth; ukurNext(); if (adaGsap) ScrollTrigger.refresh(); } }); if (document.fonts) document.fonts.ready.then(ukurNext);
     saat(() => { const p = progres(next); jalur.style.transform = `translate3d(${-p * jarak}px,0,0)`; maju.style.transform = `scaleX(${p})`; });
+    }
 
   }
 
@@ -120,13 +119,18 @@
   }
 
   /* sambutan Mudir: diputar dengan suara saat ditekan, berhenti bila ditinggal */
-  const film = $('.film'), sambutan = $('#sambutan'); sambutan.controls = false;
+  const film = $('.film');
+  if (film) {
+  const sambutan = $('#sambutan'); sambutan.controls = false;
   $$('.film-putar').forEach(b => b.onclick = () => { film.classList.add('main'); sambutan.controls = true; sambutan.play().catch(() => {}); });
   sambutan.onended = () => { film.classList.remove('main'); sambutan.controls = false; sambutan.load(); };
   new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement) sambutan.pause(); }).observe(sambutan);
+  }
 
   /* sehari di pondok: langit berubah menurut jam */
-  const rak = $('.sehari'), jadwal = $$('.jadwal li').map(li => ({ m: +li.dataset.m, t: $('time', li).textContent, a: $('span', li).textContent }));
+  const rak = $('.sehari');
+  if (rak) {
+  const jadwal = $$('.jadwal li').map(li => ({ m: +li.dataset.m, t: $('time', li).textContent, a: $('span', li).textContent }));
   const N = jadwal.length, adegan = $('.sehari-tetap'), surya = $('.surya'), bulan = $('.bulan'), jam = $('.jam'), giat = $('.giat'), lalu = $('.lalu'), geserJam = $('.geser-jam input');
   /* jam, langit atas, langit bawah, foto senja, foto malam */
   const kunci = [
@@ -153,6 +157,7 @@
   setJam(0); if (!diam) saat(dariGulir);
   geserJam.oninput = () => keJam(+geserJam.value, true);
   $('#jam-kini').onclick = () => { const m = wib.getUTCHours() * 60 + wib.getUTCMinutes(); let i = N - 1; if (m >= jadwal[0].m) jadwal.forEach((j, x) => { if (m >= j.m) i = x; }); keJam(i); };
+  }
 
   /* tetikus: tombol magnet, sorot kartu, kartu miring */
   if (tetikus && !diam && adaGsap) {
@@ -186,7 +191,7 @@
       });
       e.addEventListener('mouseleave', lepas); e.addEventListener('click', lepas); addEventListener('scroll', lepas, { passive: true });
     };
-    $$('.brosur-rak a').forEach(e => pasang(e, 'Lihat')); const layar = $('.film-layar'); pasang(layar, 'Putar'); layar.addEventListener('click', e => { if (!film.classList.contains('main') && !e.target.closest('.film-putar')) $('.film-putar', layar).click(); });
+    $$('.brosur-rak a').forEach(e => pasang(e, 'Lihat')); const layar = $('.film-layar'); if (layar) pasang(layar, 'Putar'); if (layar) layar.addEventListener('click', e => { if (!film.classList.contains('main') && !e.target.closest('.film-putar')) $('.film-putar', layar).click(); });
   }
 
   /* gerakan masuk, sekali saja */
@@ -194,15 +199,16 @@
   const siap = () => {
     const pecah = (e, o) => window.SplitText ? new SplitText(e, { type: 'words', mask: 'words', aria: 'auto', ...o }) : { words: [e], revert() {} };
     const h1 = pecah($('h1'));                              /* sesudah muncul, pecahannya dilepas supaya ekor huruf tidak terpotong */
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .from(h1.words, { yPercent: 115, duration: 1.1, stagger: .1, onComplete: () => h1.revert() })
+    const masuk = gsap.timeline({ defaults: { ease: 'power4.out' } })
+      .from(h1.words, { yPercent: 115, duration: hero ? 1.1 : .8, stagger: hero ? .1 : .05, onComplete: () => h1.revert() });
+    if (hero) masuk
       .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: .09, clearProps: 'clipPath' }, 0)
       .from('.h-bawah>*', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .55);
-    gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
-    ['#h-program', '#h-biaya', '#h-daftar', '#h-tanya', '.kaki-ajak h2'].forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
-    gsap.from('.kaki-foto img', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.kaki', start: 'top bottom', end: 'top top', scrub: true } });
+    if ($('.umroh')) gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
+    ['#h-program', '#h-tanya', '#h-hidup', '.ajak h2', '.kaki-ajak h2'].filter(s => $(s)).forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
+    if ($('.kaki-foto')) gsap.from('.kaki-foto img', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.kaki', start: 'top bottom', end: 'top top', scrub: true } });
     /* pendaftaran: kartu, langkah, dan brosur muncul bergiliran */
-    [['.pilih a', '.pilih'], ['.langkah li:not(:first-child)', '.langkah li:nth-child(2)'], ['.brosur-rak a', '.brosur-rak']].forEach(([s, t]) => gsap.from(s, { y: 44, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 90%', once: true } }));
+    [['.pilih a', '.pilih'], ['.langkah li:not(:first-child)', '.langkah li:nth-child(2)'], ['.brosur-rak a', '.brosur-rak'], ['.bekal>div', '.bekal']].filter(([, t]) => $(t)).forEach(([s, t]) => gsap.from(s, { y: 44, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: t, start: 'top 90%', once: true } }));
     $$('[data-hitung]').forEach(t => {
       const n = +t.dataset.hitung, uang = n > 999, o = { v: 0 }, akhir = t.textContent;
       ScrollTrigger.create({ trigger: t, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: n, duration: 1.4, ease: 'power3.out', onUpdate: () => t.textContent = uang ? 'Rp ' + Math.round(o.v).toLocaleString('id-ID') : Math.round(o.v), onComplete: () => t.textContent = akhir }) });
