@@ -58,7 +58,8 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/huruf/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/huruf/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/huruf/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/video/quran.webp" as="image">
 <link rel="stylesheet" href="{{CSS}}">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('gerak')</script>
@@ -69,7 +70,7 @@
 <header class="kepala" id="kepala">
   <a class="merek" href="#atas" aria-label="Kampung Qur’an Al Muawanah, ke atas"><img src="assets/logo.png" alt="" width="46" height="46"><span>Kampung Qur’an<b>Al Muawanah</b></span></a>
   <nav class="menu" id="menu" aria-label="Menu utama">
-    <a href="#tentang">Tentang</a>
+    <a href="#visi-misi">Visi Misi</a>
     <div class="turun">
       <button type="button" aria-expanded="false" aria-controls="turun-program">Program<i aria-hidden="true"></i></button>
       <div class="turun-isi" id="turun-program">
@@ -94,15 +95,25 @@
   <div class="h-isi">
     <h1 id="judul"><span>Generasi Qur’ani,</span> <span>pemimpin masa depan</span></h1>
     <div class="h-bawah">
-      <p>Pondok tahfidz modern khusus putra, tingkat SMP dan SMA, di Kota Metro, Lampung.</p>
+      <p>Sekolah para pemimpin. Pondok tahfidz modern khusus putra, tingkat SMP dan SMA, di Kota Metro, Lampung.</p>
       <div class="aksi"><a class="tbl tbl-emas" data-magnet href="#daftar">Daftar santri baru</a><a class="tbl tbl-kaca" href="#film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Tonton video</a></div>
       <p class="hero-status" id="status">Pendaftaran tahun ajaran 2027/2028</p>
     </div>
   </div>
 </section>
 
+<section class="vm" id="visi-misi">
+  <div class="vm-visi">
+    <h2>Visi</h2>
+    <p>Mendidik generasi Qur’ani yang kokoh imannya, mulia akhlaknya, terampil, dan mandiri.</p>
+  </div>
+  <div class="vm-misi">
+    <h2>Misi</h2>
+    <ul>{{MISI}}</ul>
+  </div>
+</section>
+
 <section class="angka" id="tentang" aria-label="Sekilas pondok">
-  <h2 class="visi">Mendidik generasi Qur’ani yang kokoh imannya, mulia akhlaknya, terampil, dan mandiri.</h2>
   <ul>
     <li><b data-hitung="15">15</b><span>juz target hafalan, bertahap sesuai kemampuan</span></li>
     <li><b data-hitung="3">3</b><span>kali halaqah Al Qur’an setiap hari</span></li>
@@ -164,8 +175,6 @@
   </div>
 </section>
 <details class="jadwal"><summary>Lihat jadwal lengkap</summary><ol>{{DAILY}}</ol></details>
-
-<section class="misi" aria-labelledby="h-misi"><h2 id="h-misi">Misi pondok</h2><ul>{{MISI}}</ul></section>
 
 <section class="biaya" id="biaya" aria-labelledby="h-biaya">
   <div class="bungkus">
