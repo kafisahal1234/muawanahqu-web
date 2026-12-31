@@ -152,7 +152,7 @@ baca = lambda f: open(os.path.join(AKAR, 'src', f), encoding='utf-8').read()
 NAMA = "Kampung Qur’an Al Muawanah"
 halaman = {
  'index': (f"{NAMA} | MuawanahQu", "Website resmi Kampung Qur’an Al Muawanah (MuawanahQu), pondok tahfidz modern putra tingkat SMP dan SMA di Metro, Lampung. Visi misi, program, biaya, dan pendaftaran santri baru 2027/2028.",
-           ['pembuka', 'visi', 'tingkat', 'film', 'angka', 'umroh', 'ajakhidup'], True),
+           ['pembuka', 'visi', 'tingkat', 'film', 'cerita', 'umroh'], True),
  'smp': (f"SMP Tahfidz | {NAMA}", "SMP tahfidz putra di Metro, Lampung, untuk lulusan SD atau MI: halaqah Al Qur’an tiga kali sehari, pendidikan formal, dan kurikulum Santri Next.", ['kepala-smp', 'next', 'bekal-smp', 'ajak-smp'], False),
  'sma': (f"SMA Tahfidz | {NAMA}", "SMA tahfidz putra di Metro, Lampung, untuk lulusan SMP atau MTs: enam program, target hafal 15 juz, dan persiapan kuliah.", ['kepala-sma', 'program', 'ajak-sma'], False),
  'kehidupan': (f"Kehidupan di pondok | {NAMA}", "Halaqah, adab, pendampingan musyrif, dan jadwal harian santri Kampung Qur’an Al Muawanah dari tahajud sampai istirahat.", ['kepala-kehidupan', 'alasan', 'sehari'], True),
