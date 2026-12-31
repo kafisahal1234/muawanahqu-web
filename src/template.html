@@ -6,7 +6,7 @@
 <title>Kampung Qur’an Al Muawanah | MuawanahQu</title>
 <meta name="description" content="Website resmi Kampung Qur’an Al Muawanah (MuawanahQu), pondok tahfidz modern putra tingkat SMP dan SMA di Metro, Lampung. Informasi pendaftaran santri baru 2027/2028, program tahfidz, kegiatan santri, dan biaya.">
 <link rel="canonical" href="https://muawanahqu.com/">
-<meta name="theme-color" content="#1F5FAE">
+<meta name="theme-color" content="#0B5D3B">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -58,8 +58,8 @@
   ]
 }
 </script>
-<link rel="preload" href="assets/huruf/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/pondok-siang.webp" as="image">
+<link rel="preload" href="assets/huruf/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/quran.webp" as="image">
 <link rel="stylesheet" href="{{CSS}}">
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('gerak')</script>
 </head>
@@ -73,8 +73,8 @@
     <div class="turun">
       <button type="button" aria-expanded="false" aria-controls="turun-program">Program<i aria-hidden="true"></i></button>
       <div class="turun-isi" id="turun-program">
-        <a href="#alasan"><b>Kehidupan pondok</b><span>Halaqah, adab, dan pendampingan</span></a>
         <a href="#keterampilan"><b>Santri Next</b><span>Enam keterampilan masa depan</span></a>
+        <a href="#alasan"><b>Kehidupan pondok</b><span>Halaqah, adab, dan pendampingan</span></a>
         <a href="#sehari"><b>Sehari di pondok</b><span>Dari tahajud sampai istirahat</span></a>
         <a href="#program"><b>Program belajar</b><span>Tahfidz, bahasa, IT, dan lainnya</span></a>
       </div>
@@ -89,15 +89,15 @@
 
 <main id="isi">
 <section class="hero" id="atas" aria-labelledby="judul">
-  <img class="h-langit" src="assets/langit.jpg" alt="" width="1600" height="1050">
-  <h1 id="judul"><span>Generasi <span>Qur’ani,</span></span> <span>pemimpin</span> <span>masa depan</span></h1>
-  <img class="h-pondok" src="assets/pondok-siang.webp" width="1326" height="900" alt="Deretan asrama berdinding kayu merah di tepi halaman rumput Kampung Qur’an Al Muawanah" fetchpriority="high">
+  <div class="h-klip"><video poster="assets/video/quran.webp" data-klip="assets/video/quran.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video poster="assets/video/pemimpin.webp" data-klip="assets/video/pemimpin.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video poster="assets/video/it.webp" data-klip="assets/video/it.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video poster="assets/video/mandiri.webp" data-klip="assets/video/mandiri.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
   <div class="h-gelap"></div>
-  <img class="h-santri" src="assets/santri.webp" width="900" height="752" alt="Dua santri tersenyum, satu membawa laptop dan satu memeluk mushaf">
-  <div class="h-bawah">
-    <p>{{NAME}}. Sekolah berasrama khusus putra, tingkat SMP dan SMA, di Kota Metro, Lampung.</p>
-    <div class="aksi"><a class="tbl tbl-emas" data-magnet href="#daftar">Daftar santri baru</a><a class="tbl tbl-kaca" href="{{WA}}" target="_blank" rel="noopener">{{WA_ICON}}Tanya panitia</a></div>
-    <p class="hero-status" id="status">Pendaftaran tahun ajaran 2027/2028</p>
+  <div class="h-isi">
+    <h1 id="judul"><span>Generasi Qur’ani,</span> <span>pemimpin masa depan</span></h1>
+    <div class="h-bawah">
+      <p>Pondok tahfidz modern khusus putra, tingkat SMP dan SMA, di Kota Metro, Lampung.</p>
+      <div class="aksi"><a class="tbl tbl-emas" data-magnet href="#daftar">Daftar santri baru</a><a class="tbl tbl-kaca" href="#film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Tonton video</a></div>
+      <p class="hero-status" id="status">Pendaftaran tahun ajaran 2027/2028</p>
+    </div>
   </div>
 </section>
 
@@ -111,11 +111,20 @@
   </ul>
 </section>
 
-<section class="alasan" id="alasan" aria-label="Kehidupan di pondok"><div class="als-tetap">{{ALASAN}}</div></section>
+<section class="film" id="film" aria-label="Sambutan Mudir">
+  <div class="film-teks">
+    <blockquote>Di pondok, bukan hanya belajar ilmu. Tapi juga belajar mengatur waktu, menjaga diri, bertanggung jawab, berteman, dan menjadi pribadi yang mandiri.</blockquote>
+    <p><b>Ust. H. Syamsul Maarif, Lc</b>Mudir Ma’had</p>
+    <button type="button" class="tbl tbl-emas film-putar">Putar sambutan, 2 menit</button>
+  </div>
+  <div class="film-layar">
+    <video id="sambutan" src="assets/video/sambutan-mudir.mp4" poster="assets/video/sambutan-mudir.webp" preload="none" playsinline controls width="478" height="850" aria-label="Video sambutan Mudir dan pengenalan program pondok"></video>
+    <button type="button" class="film-tombol film-putar" aria-label="Putar video sambutan Mudir"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+  </div>
+</section>
 
 <section class="next" id="keterampilan" aria-labelledby="h-next">
   <div class="next-tetap">
-    <img class="next-latar" src="assets/pondok-malam.webp" alt="" loading="lazy">
     <div class="next-jalur">
       <header><h2 id="h-next">Santri Next</h2><p>Six skills for the future. Kurikulum untuk santri yang beriman, berilmu, berkarakter, dan berdampak.</p></header>
       {{SKILLS}}
@@ -123,6 +132,8 @@
     <div class="next-maju" aria-hidden="true"><i></i></div>
   </div>
 </section>
+
+<section class="alasan" id="alasan" aria-label="Kehidupan di pondok"><div class="als-tetap">{{ALASAN}}</div></section>
 
 {{SOROTAN}}
 
@@ -154,11 +165,7 @@
 </section>
 <details class="jadwal"><summary>Lihat jadwal lengkap</summary><ol>{{DAILY}}</ol></details>
 
-<section class="mudir" aria-label="Pesan Mudir">
-    <blockquote>Di pondok, bukan hanya belajar ilmu. Tapi juga belajar mengatur waktu, menjaga diri, bertanggung jawab, berteman, dan menjadi pribadi yang mandiri.</blockquote>
-    <p><b>Ust. H. Syamsul Maarif, Lc</b>Mudir Ma’had</p>
-    <div class="misi"><h3>Misi pondok</h3><ul>{{MISI}}</ul></div>
-</section>
+<section class="misi" aria-labelledby="h-misi"><h2 id="h-misi">Misi pondok</h2><ul>{{MISI}}</ul></section>
 
 <section class="biaya" id="biaya" aria-labelledby="h-biaya">
   <div class="bungkus">
@@ -172,7 +179,10 @@
 
 <section class="daftar" id="daftar" aria-labelledby="h-daftar">
   <div class="bungkus">
+    <div class="daftar-atas">
     <h2 id="h-daftar">Daftar santri baru 2027/2028</h2>
+    <img class="daftar-santri" src="assets/santri.webp" width="900" height="752" alt="" loading="lazy">
+    </div>
     <ol class="gelombang" aria-label="Jadwal gelombang pendaftaran">{{WAVES}}</ol>
     <div class="alur">
       <div class="alur-pilih">

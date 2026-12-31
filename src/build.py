@@ -106,9 +106,11 @@ def media(f, ket, url):
     isi = (f'<video src="assets/ig/{f}" muted loop playsinline preload="none"></video>' if f.endswith('.mp4') else f'<img src="assets/ig/{f}" alt="{E(ket)}" loading="lazy">')
     return f'<a class="srt" href="{url}" target="_blank" rel="noopener">{isi}<span>{E(ket)}</span></a>'
 sorotan_html = ('<section class="sorotan" id="sorotan"><h2>Dari Instagram pondok</h2><div class="srt-rel">' + "".join(media(*x) for x in sorotan) + '</div></section>') if sorotan else ''
+klip_skill = ["quran", "it", "bahasa", "sosial", "mandiri", "pemimpin"]  # cuplikan di assets/video/, urut seperti "skills"
 skills_html = "".join(
-  f'<article class="ket"><h3>{E(a)}</h3><p class="ket-sub">{E(b)}</p><p>{E(c)}</p><p class="ket-isi">{E(d)}</p></article>'
-  for a, b, c, d in skills)
+  f'<article class="ket"><video poster="assets/video/{v}.webp" data-klip="assets/video/{v}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>'
+  f'<div class="ket-teks"><h3>{E(a)}</h3><p class="ket-sub">{E(b)}</p><p class="ket-isi">{E(d)}</p></div></article>'
+  for (a, b, c, d), v in zip(skills, klip_skill))
 
 def program(i, a, b, c):
     ket, _, isi = b.partition(': ')

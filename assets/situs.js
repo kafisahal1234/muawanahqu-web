@@ -27,7 +27,7 @@
   naik.onclick = () => keY(0);
   const bukaMenu = b => {
     menu.classList.toggle('buka-menu', b); garis.setAttribute('aria-expanded', b); garis.setAttribute('aria-label', b ? 'Tutup menu' : 'Buka menu');
-    kepala.style.backgroundColor = b ? 'var(--malam)' : ''; document.documentElement.style.overflow = b ? 'hidden' : '';
+    kepala.classList.toggle('terbuka', b); document.documentElement.style.overflow = b ? 'hidden' : '';
     if (lenis) b ? lenis.stop() : lenis.start();
   };
   garis.onclick = () => bukaMenu(!menu.classList.contains('buka-menu'));
@@ -75,12 +75,9 @@
   const saat = f => { let t = 0; const g = () => { if (!t) t = requestAnimationFrame(() => { t = 0; f(); }); }; addEventListener('scroll', g, { passive: true }); addEventListener('resize', g); f(); };
 
   if (!diam) {
-    /* parallax hero: langit paling lambat, judul turun ke balik atap, santri paling depan */
-    const hero = $('.hero'), hLangit = $('.h-langit'), hPondok = $('.h-pondok'), hJudul = $('h1'), hSantri = $('.h-santri');
-    saat(() => {
-      const y = scrollY; if (y > hero.offsetHeight) return;
-      hLangit.style.transform = `translateY(${y * .55}px)`; hJudul.style.transform = `translateY(${y * .5}px)`; hPondok.style.transform = `translateY(${y * .22}px)`; hSantri.style.transform = `translateY(${y * .05}px)`;
-    });
+    /* parallax hero: tiap cuplikan bergerak dengan kecepatan berbeda */
+    const hero = $('.hero'), hKlip = $$('.h-klip video'), hIsi = $('.h-isi'), laju = [.12, .3, .18, .38];
+    if (innerWidth > 820) saat(() => { const y = scrollY; if (y > hero.offsetHeight) return; hKlip.forEach((v, i) => v.style.transform = `translateY(${y * laju[i]}px)`); hIsi.style.transform = `translateY(${y * -.12}px)`; });
 
     /* layar terkunci: foto berikutnya membuka dari bawah, teksnya berganti */
     const alasan = $('.alasan'), als = $$('.als');
@@ -95,13 +92,32 @@
     });
 
     /* gulir ke bawah, isinya berjalan ke samping; latarnya lebih lambat */
-    const next = $('.next'), jalur = $('.next-jalur'), latar = $('.next-latar'), maju = $('.next-maju i'); let jarak = 0, jLatar = 0;
-    const ukurNext = () => { jarak = Math.max(0, jalur.scrollWidth - innerWidth); jLatar = Math.max(0, latar.offsetWidth - innerWidth); next.style.height = innerHeight + jarak + 'px'; };
-    latar.addEventListener('load', ukurNext); ukurNext(); let lebar = innerWidth;
+    const next = $('.next'), jalur = $('.next-jalur'), maju = $('.next-maju i'); let jarak = 0;
+    const ukurNext = () => { jarak = Math.max(0, jalur.scrollWidth - innerWidth); next.style.height = innerHeight + jarak + 'px'; };
+    ukurNext(); let lebar = innerWidth;
     addEventListener('resize', () => { if (innerWidth !== lebar) { lebar = innerWidth; ukurNext(); if (adaGsap) ScrollTrigger.refresh(); } }); if (document.fonts) document.fonts.ready.then(ukurNext);
-    saat(() => { const p = progres(next); jalur.style.transform = `translate3d(${-p * jarak}px,0,0)`; latar.style.transform = `translate3d(${-p * Math.min(jLatar || 0, jarak * .4)}px,0,0)`; maju.style.transform = `scaleX(${p})`; });
+    saat(() => { const p = progres(next); jalur.style.transform = `translate3d(${-p * jarak}px,0,0)`; maju.style.transform = `scaleX(${p})`; });
 
   }
+
+  /* cuplikan tanpa suara: baru dimuat dan diputar saat terlihat; di HP pembuka memutar satu per satu */
+  const putar = v => { if (!v.src) v.src = v.dataset.klip; const p = v.play(); if (p) p.catch(() => {}); };
+  if (!diam) {
+    const kecil = matchMedia('(max-width:820px)').matches, pembuka = $$('.h-klip video');
+    const amati = new IntersectionObserver(m => m.forEach(e => e.isIntersecting ? putar(e.target) : e.target.pause()), { rootMargin: '0px 25% 0px 25%' });
+    $$('[data-klip]').filter(v => !kecil || !pembuka.includes(v)).forEach(v => amati.observe(v));
+    if (kecil) {
+      let n = 0; $('.h-klip').classList.add('ganti'); pembuka[0].classList.add('kini');
+      pembuka.forEach((v, i) => { v.loop = false; v.onended = () => { if (i !== n) return; n = (i + 1) % pembuka.length; pembuka[n].currentTime = 0; putar(pembuka[n]); pembuka.forEach((x, k) => x.classList.toggle('kini', k === n)); }; });
+      new IntersectionObserver(([e]) => e.isIntersecting ? putar(pembuka[n]) : pembuka[n].pause()).observe($('.hero'));
+    }
+  }
+
+  /* sambutan Mudir: diputar dengan suara saat ditekan, berhenti bila ditinggal */
+  const film = $('.film'), sambutan = $('#sambutan'); sambutan.controls = false;
+  $$('.film-putar').forEach(b => b.onclick = () => { film.classList.add('main'); sambutan.controls = true; sambutan.play().catch(() => {}); });
+  sambutan.onended = () => { film.classList.remove('main'); sambutan.controls = false; sambutan.load(); };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !document.fullscreenElement) sambutan.pause(); }).observe(sambutan);
 
   /* sehari di pondok: langit berubah menurut jam */
   const rak = $('.sehari'), jadwal = $$('.jadwal li').map(li => ({ m: +li.dataset.m, t: $('time', li).textContent, a: $('span', li).textContent }));
@@ -148,8 +164,7 @@
     const h1 = pecah($('h1'));                              /* sesudah muncul, pecahannya dilepas supaya ekor huruf tidak terpotong */
     gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from(h1.words, { yPercent: 115, duration: 1.1, stagger: .1, onComplete: () => h1.revert() })
-      .from('.h-pondok', { y: 90, duration: 1.4, clearProps: 'transform' }, 0)
-      .from('.h-santri', { y: 160, opacity: 0, duration: 1.2, clearProps: 'transform' }, .35)
+      .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: innerWidth > 820 ? .09 : 0, clearProps: 'clipPath' }, 0)
       .from('.h-bawah>*', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .55);
     gsap.from(pecah($('.visi'), { mask: false }).words, { opacity: .16, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.visi', start: 'top 80%', end: 'bottom 45%', scrub: true } });
     gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
