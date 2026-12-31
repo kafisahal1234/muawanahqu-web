@@ -55,14 +55,26 @@
     } else em.textContent = 'Belum dibuka';
   });
 
-  /* pilih SMP atau SMA */
-  const pilihTingkat = t => {
-    $$('[data-tingkat]').forEach(e => e.textContent = t);
-    $('#ke-formulir').href = $('#ke-formulir').dataset[t.toLowerCase()];
-    $('#ke-wa').href = 'https://wa.me/6281244254425?text=' + encodeURIComponent(`Assalamu'alaikum, saya sudah mengisi formulir pendaftaran ${t} Kampung Qur'an Al Muawanah 2027/2028. Berikut bukti transfernya.`);
+  /* brosur: dibuka di atas halaman, ditekan untuk memperbesar */
+  const lihat = $('#lihat'), lihatIsi = $('#lihat-isi');
+  const kunciGulir = b => { document.documentElement.style.overflow = b ? 'hidden' : ''; if (lenis) b ? lenis.stop() : lenis.start(); };
+  if (lihat.showModal) $$('[data-brosur]').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    const { brosur, hal } = a.dataset, judul = $('b', a).textContent;
+    $('#lihat-judul').textContent = judul; $('#lihat-simpan').href = a.href;
+    lihatIsi.innerHTML = ''; lihatIsi.classList.remove('besar');
+    for (let i = 1; i <= +hal; i++) { const g = new Image(); g.src = `assets/brosur/${brosur}-${i}.webp`; g.alt = `${judul}, halaman ${i}`; g.width = +$('img', a).getAttribute('width'); g.height = +$('img', a).getAttribute('height'); lihatIsi.append(g); }
+    lihat.showModal(); lihatIsi.scrollTo(0, 0); kunciGulir(true);
+  });
+  lihatIsi.onclick = e => {
+    if (e.target.tagName !== 'IMG') return lihat.close();
+    const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    lihatIsi.classList.toggle('besar');
+    const n = e.target.getBoundingClientRect(), k = lihatIsi.getBoundingClientRect();
+    lihatIsi.scrollBy(n.left + n.width * x - k.left - k.width / 2, n.top + n.height * y - k.top - k.height / 2);
   };
-  $$('input[name=tingkat]').forEach(i => i.onchange = () => pilihTingkat(i.value));
-  pilihTingkat($('input[name=tingkat]:checked').value);
+  $('#lihat-tutup').onclick = () => lihat.close();
+  lihat.addEventListener('close', () => kunciGulir(false));
 
   /* salin nomor rekening */
   const kabar = $('.kabar'); let tKabar;

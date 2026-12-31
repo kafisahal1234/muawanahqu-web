@@ -118,7 +118,7 @@ def program(i, a, b, c):
     ket, _, isi = b.partition(': ')
     butir = "".join(f'<li>{E(x[:1].upper() + x[1:])}</li>' for x in isi.rstrip('.').split(', '))
     t = f'<p class="target">{E(c)}</p>' if c else ''
-    return (f'<details name="program"{" open" if i == 0 else ""}><summary><h3>{E(a)}</h3><i aria-hidden="true"></i></summary>'
+    return (f'<details{" open" if i == 0 else ""}><summary><h3>{E(a)}</h3><i aria-hidden="true"></i></summary>'
             f'<div class="isi"><div><p>{E(ket)}.</p><ul>{butir}</ul>{t}</div><img src="assets/program/{foto_program[i]}.webp" alt="" loading="lazy"></div></details>')
 progs_html = "".join(program(i, *p) for i, p in enumerate(progs))
 
@@ -139,6 +139,13 @@ waves_html = "".join(
 misi_html = "".join(f'<li><h3>{E(j)}</h3><p>{E(m)}</p></li>' for j, m in misi)
 faq_html = "".join(f'<details><summary><h3>{E(q)}</h3><i aria-hidden="true"></i></summary><div class="isi"><p>{E(a)}</p></div></details>' for q, a in faq)
 
+from urllib.parse import quote
+WA_BUKTI = quote("Assalamu'alaikum, saya sudah mengisi formulir pendaftaran santri baru Kampung Qur'an Al Muawanah 2027/2028. Berikut bukti transfernya.\n\nNama calon santri: \nTingkat (SMP atau SMA): ")
+brosur = [("smp", "Brosur SMP", 2, 1600, 1131), ("sma", "Brosur SMA", 2, 1600, 1130), ("biaya", "Rincian biaya", 1, 1130, 1600)]
+brosur_html = "".join(
+  f'<a href="assets/brosur/brosur-{k}.pdf" data-brosur="{k}" data-hal="{n}"><img src="assets/brosur/{k}-kecil.webp" width="{w}" height="{h}" alt="" loading="lazy"><b>{j}</b></a>'
+  for k, j, n, w, h in brosur)
+
 import hashlib, os
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def versi(f): return f + '?v=' + hashlib.md5(open(os.path.join(AKAR, f), 'rb').read()).hexdigest()[:8]
@@ -146,7 +153,7 @@ def versi(f): return f + '?v=' + hashlib.md5(open(os.path.join(AKAR, f), 'rb').r
 tpl = open(sys.argv[2], encoding='utf-8').read()
 for k, v in dict(ALASAN=alasan_html, SOROTAN=sorotan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
                  WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
-                 LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
+                 LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON, WA_BUKTI=WA_BUKTI, BROSUR=brosur_html,
                  CSS=versi('assets/situs.css'), JS=versi('assets/situs.js')).items():
     tpl = tpl.replace('{{' + k + '}}', v)
 assert '{{' not in tpl

@@ -180,7 +180,7 @@
   <div class="bungkus">
     <div class="biaya-atas">
       <div><h2 id="h-biaya">Biaya pendidikan 2027/2028</h2><p>SPP sudah termasuk biaya pendidikan, asrama, makan 3x sehari, dan laundry full service.</p></div>
-      <p class="total"><span>Total biaya</span><b data-hitung="13350000">Rp 13.350.000</b></p>
+      <p class="total"><span>Total biaya</span><b>Rp 13.350.000</b></p>
     </div>
     <div class="biaya-kisi">{{FEES}}</div>
   </div>
@@ -192,25 +192,28 @@
     <h2 id="h-daftar">Daftar santri baru 2027/2028</h2>
     <img class="daftar-santri" src="assets/santri.webp" width="900" height="752" alt="" loading="lazy">
     </div>
-    <ol class="gelombang" aria-label="Jadwal gelombang pendaftaran">{{WAVES}}</ol>
     <div class="alur">
-      <div class="alur-pilih">
-        <h3>Mau masuk tingkat apa?</h3>
-        <div class="pilih" role="radiogroup" aria-label="Tingkat">
-          <label><input type="radio" name="tingkat" value="SMP" checked><span>SMP</span></label>
-          <label><input type="radio" name="tingkat" value="SMA"><span>SMA</span></label>
-        </div>
-        <p>Siapkan biaya pendaftaran <b>Rp 250.000</b>. Kuota terbatas.</p>
-      </div>
       <ol class="langkah">
-        <li><h4>Isi formulir <span data-tingkat>SMP</span></h4><p>Isi data calon santri secara online.</p>
-          <a class="tbl tbl-hijau" data-magnet id="ke-formulir" data-smp="{{DAFTAR_SMP}}" data-sma="{{DAFTAR_SMA}}" href="{{DAFTAR_SMP}}" target="_blank" rel="noopener"><span>Buka formulir <span data-tingkat>SMP</span></span></a>
-          <noscript><p><a href="{{DAFTAR_SMA}}">Buka formulir SMA</a></p></noscript></li>
-        <li><h4>Transfer biaya pendaftaran</h4><p>Rp 250.000 ke rekening BSI atas nama Yayasan Wakaf Hartati Suyoko. Tulis berita transfer: Pendaftaran Santri Baru.</p>
+        <li><h3>Pilih tingkat, lalu isi formulirnya</h3>
+          <div class="pilih">
+            <a href="{{DAFTAR_SMP}}" target="_blank" rel="noopener"><b>SMP</b><span>Untuk lulusan SD atau MI</span><i>Daftar SMP</i></a>
+            <a href="{{DAFTAR_SMA}}" target="_blank" rel="noopener"><b>SMA</b><span>Untuk lulusan SMP atau MTs</span><i>Daftar SMA</i></a>
+          </div>
+          <p>Formulir terbuka di halaman baru. Setelah selesai mengisi, kembali ke sini untuk langkah kedua.</p></li>
+        <li><h3>Transfer biaya pendaftaran Rp&nbsp;250.000</h3><p>Ke rekening BSI atas nama Yayasan Wakaf Hartati Suyoko. Tulis berita transfer: Pendaftaran Santri Baru.</p>
           <p class="rek"><b>7158 558 558</b><button type="button" class="tbl tbl-tipis kecil" data-salin="7158558558">Salin nomor</button></p></li>
-        <li><h4>Kirim bukti transfer</h4><p>Konfirmasi ke panitia di 0812 4425 4425.</p>
-          <a class="tbl tbl-tipis" id="ke-wa" href="https://wa.me/6281244254425" target="_blank" rel="noopener">{{WA_ICON}}Kirim lewat WhatsApp</a></li>
+        <li><h3>Kirim bukti transfer</h3><p>Kirim ke panitia di 0812 4425 4425. Pesannya sudah disiapkan, tinggal ditambah nama calon santri dan foto buktinya.</p>
+          <a class="tbl tbl-tipis" id="ke-wa" href="https://wa.me/6281244254425?text={{WA_BUKTI}}" target="_blank" rel="noopener">{{WA_ICON}}Kirim lewat WhatsApp</a></li>
       </ol>
+      <div class="daftar-samping">
+        <h3>Jadwal pendaftaran</h3>
+        <ol class="gelombang">{{WAVES}}</ol>
+        <p>Kuota terbatas.</p>
+      </div>
+    </div>
+    <div class="brosur" id="brosur">
+      <h3>Lihat brosurnya</h3>
+      <div class="brosur-rak">{{BROSUR}}</div>
     </div>
   </div>
 </section>
@@ -242,6 +245,10 @@
 
 <div class="bawah" id="bawah"><a class="tbl tbl-emas" href="#daftar">Daftar</a><a class="tbl tbl-tipis" href="{{WA}}" target="_blank" rel="noopener">{{WA_ICON}}WhatsApp</a></div>
 <button type="button" class="naik" id="naik" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+<dialog class="lihat" id="lihat" aria-labelledby="lihat-judul">
+  <div class="lihat-atas"><h2 id="lihat-judul"></h2><a class="tbl tbl-emas kecil" id="lihat-simpan" download>Simpan PDF</a><button type="button" class="tbl tbl-kaca kecil" id="lihat-tutup">Tutup</button></div>
+  <div class="lihat-isi" id="lihat-isi" data-lenis-prevent></div>
+</dialog>
 <div class="kabar" role="status" aria-live="polite"></div>
 
 <script src="assets/pustaka/gsap.min.js" defer></script>
