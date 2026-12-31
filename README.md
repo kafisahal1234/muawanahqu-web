@@ -10,3 +10,5 @@ Halaman depan Pondok Tahfidz Modern Kampung Qur’an Al Muawanah (MuawanahQu), d
 - Aplikasi pondok ada di https://login.muawanahqu.com
 
 Dipasang lewat GitHub Pages (Deploy from a branch: main, / root) dengan domain muawanahqu.com.
+
+`sw.js` hanya membersihkan sisa aplikasi yang dulu terbuka di domain ini. Jangan dihapus.
