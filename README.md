@@ -24,7 +24,8 @@ Video di `assets/video/`: cuplikan kegiatan tanpa suara (urutannya di `klip_skil
 | Jadwal dan pengumuman gelombang | `waves` dan `PROMO` di `src/build.py` |
 | Visi | `src/bagian/visi.html` |
 | Misi, program, alasan, jadwal harian, tanya jawab | `misi`, `skills` (SMP), `progs` (SMA), `why`, `daily`, `faq` di `src/build.py` |
-| Nomor WhatsApp, peta, tautan formulir | `WA`, `MAPS`, `DAFTAR_SMP`, `DAFTAR_SMA` di `src/build.py` |
+| Nomor WhatsApp | `WA` dan `faq` di `src/build.py`, lalu kaki halaman di `src/kerangka.html` |
+| Peta, tautan formulir | `MAPS`, `DAFTAR_SMP`, `DAFTAR_SMA` di `src/build.py` |
 | Foto | ganti berkas bernama sama di `assets/` |
 | Menu atas, menu bawah, kaki halaman | `src/kerangka.html` |
 
