@@ -105,11 +105,7 @@ h1{font-size:clamp(2.7rem,min(7.3vw,13vh),9rem);line-height:.96;letter-spacing:-
 @media(max-width:820px){.jadwal ol{columns:1}}
 
 /* biaya */
-.bungkus{padding-inline:var(--sela)}.biaya{padding-block:var(--jeda)}.biaya-atas{display:grid;gap:36px}.biaya-atas div p{color:var(--redup);margin-top:18px;max-width:32em}
-.total span{display:block;font-weight:600;color:var(--redup)}.total b{display:block;font-size:clamp(2.7rem,11.4vw,12.4rem);line-height:.9;letter-spacing:-.035em;color:var(--daun);font-variant-numeric:tabular-nums;white-space:nowrap}
-.biaya-kisi{display:grid;grid-template-columns:.75fr 1.25fr 1.25fr;gap:clamp(28px,4vw,72px);margin-top:clamp(44px,5vw,80px)}.biaya-k .jml{font-size:clamp(1.7rem,2.6vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 16px}.biaya-k h3{color:var(--redup);font-size:1.06rem}
-.biaya-k table{width:100%;border-collapse:collapse}.biaya-k th,.biaya-k td{padding:11px 0;border-top:1px solid var(--tepi);vertical-align:top;line-height:1.4}.biaya-k th{text-align:left;font-weight:400;padding-right:16px}.biaya-k td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.biaya-kisi{grid-template-columns:minmax(0,1fr)}}
+.bungkus{padding-inline:var(--sela)}.biaya{padding-block:var(--jeda)}
 
 /* daftar */
 .daftar{background:var(--daun);color:#fff;padding-block:var(--jeda)}.daftar-atas{position:relative}.daftar h1{font-size:clamp(2.6rem,6.6vw,7rem);line-height:.94;max-width:8.6em;padding-bottom:clamp(40px,7vw,110px)}.daftar-santri{position:absolute;right:0;bottom:0;width:min(40vw,640px);height:auto;aspect-ratio:900/560;object-fit:cover;object-position:50% 0}@media(max-width:820px){.daftar-santri{display:none}.daftar h1{padding-bottom:40px}}
@@ -140,7 +136,7 @@ h1,h2,.vm-visi p,.vm-misi h3,.film blockquote,.ket h3,.als h3,.buka summary h3{f
 h1{line-height:1}h2{line-height:1.05}.umroh h2,.kaki-ajak h2,.next header h2,.daftar h1{line-height:.98}.film blockquote,.vm-visi p{font-weight:600;line-height:1.14}.tanya .buka summary h3{font-family:inherit;font-weight:600;letter-spacing:0}
 @media(min-width:1200px){body{font-size:1.125rem}}
 .gerak .sehari{scroll-margin-top:-76px}
-@media(max-width:380px){.umroh h2{font-size:2.5rem}.total b{font-size:2.15rem}.s-atas .tbl{padding:0 10px;font-size:.78rem}.s-atas h2{font-size:.95rem}.aksi .tbl{font-size:.94rem;gap:7px}}
+@media(max-width:380px){.umroh h2{font-size:2.5rem}.s-atas .tbl{padding:0 10px;font-size:.78rem}.s-atas h2{font-size:.95rem}.aksi .tbl{font-size:.94rem;gap:7px}}
 /* daftar di HP: dua kartu bertumpuk, nomor langkah di atas isinya */
 @media(max-width:820px){.langkah li{grid-template-columns:minmax(0,1fr);gap:0}.langkah li::before{grid-row:auto;margin-bottom:12px}.langkah li>*{grid-column:1}}
 @media(max-width:600px){.pilih{grid-template-columns:1fr}.pilih a{grid-template-columns:auto 1fr;align-items:center;gap:0 18px;padding:20px}.pilih span{margin:0}.pilih i{grid-column:1/-1;margin-top:16px}.pilih b{font-size:2.8rem}}
@@ -208,3 +204,11 @@ h1{line-height:1}h2{line-height:1.05}.umroh h2,.kaki-ajak h2,.next header h2,.da
 .dibuka h2{font-size:clamp(2rem,4vw,3.6rem)}.dibuka p{margin-top:8px;font-size:1.1rem;line-height:1.5}.dibuka .db-tgl{margin-top:14px;font-weight:700;font-size:1.25rem}
 @media(max-width:820px){.dibuka{grid-template-columns:minmax(0,1fr)}}
 .gratis{margin-bottom:clamp(28px,3vw,44px);font-size:1.15rem;line-height:1.5;max-width:36em}.gratis b{color:var(--kunyit)}@media(min-width:821px){.gratis{margin-top:36px}}
+
+/* halaman Biaya: satu total, lalu tiga bagian yang menjumlahnya */
+.by{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,110px);align-items:start;margin-top:clamp(24px,4vw,64px)}@media(max-width:900px){.by{grid-template-columns:minmax(0,1fr)}}
+.total span{display:block;font-weight:600;color:var(--redup)}.total b{display:block;margin-top:6px;font-size:clamp(2.3rem,5vw,4.6rem);line-height:1;color:var(--daun);white-space:nowrap}
+.by-kiri p:not(.total){margin-top:16px;color:var(--redup);max-width:32em}.by-kiri .by-gratis{padding:16px 18px;border-radius:14px;background:#FEF1CF;color:var(--tinta)}.by-gratis[hidden]{display:none}
+.by-k{border-top:1px solid var(--tepi)}.by-k:last-child{border-bottom:1px solid var(--tepi)}.by-j{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:20px 0;list-style:none}.by-j::-webkit-details-marker{display:none}summary.by-j{cursor:pointer}
+.by-j b{display:block;font-size:1.2rem;line-height:1.3}.by-j small{display:block;margin-top:4px;font-size:.98rem;line-height:1.45;color:var(--redup)}.by-j strong{font-size:1.2rem;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}.by-j i{grid-column:1/-1;justify-self:start;margin-top:6px;font-style:normal;font-weight:700;color:var(--daun);text-decoration:underline;text-underline-offset:4px}.by-k[open] .by-j i{font-size:0}.by-k[open] .by-j i::after{content:"Tutup rincian";font-size:1rem}
+.by-k table{width:100%;border-collapse:collapse;margin-bottom:20px}.by-k th,.by-k td{padding:10px 0;border-top:1px solid var(--tepi);vertical-align:top;line-height:1.4}.by-k th{text-align:left;font-weight:400;padding-right:16px}.by-k td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
