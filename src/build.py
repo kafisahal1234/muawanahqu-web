@@ -67,6 +67,9 @@ waves = [
  ("Gelombang 3", "Mulai 1 April 2027 sampai kuota terpenuhi", "2027-04-01", ""),
 ]
 
+# Pengumuman gelombang yang sedang dibuka: tampil di antara dua tanggal ini (WIB), sesudahnya hilang sendiri (assets/situs.js).
+PROMO = ("Gelombang 2", "1 Januari – 31 Maret 2027", "2027-01-01", "2027-03-31")
+
 misi = [
  ("Cinta Al Qur’an", "Menumbuhkan kecintaan kepada Al Qur’an melalui interaksi, membaca, menghafal, dan mentadabburi dengan metode dan suasana yang menyenangkan."),
  ("Iman yang kokoh", "Menanamkan keimanan yang kokoh melalui kajian, diskusi, dan praktik keseharian."),
@@ -152,7 +155,7 @@ baca = lambda f: open(os.path.join(AKAR, 'src', f), encoding='utf-8').read()
 NAMA = "Kampung Qur’an Al Muawanah"
 halaman = {
  'index': (f"{NAMA} | MuawanahQu", "Website resmi Kampung Qur’an Al Muawanah (MuawanahQu), pondok tahfidz modern putra tingkat SMP dan SMA di Metro, Lampung. Visi misi, program, biaya, dan pendaftaran santri baru 2027/2028.",
-           ['pembuka', 'visi', 'tingkat', 'film', 'cerita', 'umroh'], True),
+           ['pembuka', 'dibuka', 'visi', 'tingkat', 'film', 'cerita', 'umroh'], True),
  'smp': (f"SMP Tahfidz | {NAMA}", "SMP tahfidz putra di Metro, Lampung, untuk lulusan SD atau MI: halaqah Al Qur’an tiga kali sehari, pendidikan formal, dan kurikulum Santri Next.", ['kepala-smp', 'next', 'bekal-smp', 'ajak-smp'], False),
  'sma': (f"SMA Tahfidz | {NAMA}", "SMA tahfidz putra di Metro, Lampung, untuk lulusan SMP atau MTs: enam program, target hafal 15 juz, dan persiapan kuliah.", ['kepala-sma', 'program', 'ajak-sma'], False),
  'kehidupan': (f"Kehidupan di pondok | {NAMA}", "Halaqah, adab, pendampingan musyrif, dan jadwal harian santri Kampung Qur’an Al Muawanah dari tahajud sampai istirahat.", ['kepala-kehidupan', 'alasan', 'sehari'], True),
@@ -163,7 +166,8 @@ halaman = {
 PINDAH = """<script>(h=>{h=({keterampilan:'smp',program:'sma',alasan:'kehidupan',sehari:'kehidupan#sehari',biaya:'biaya',daftar:'daftar',brosur:'daftar#brosur',tanya:'daftar#tanya'})[h];if(h)location.replace(h)})(location.hash.slice(1))</script>
 <link rel="preload" href="assets/video/quran.webp" as="image">
 """
-isi = dict(ALASAN=alasan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
+isi = dict(PROMO_NAMA=PROMO[0], PROMO_TGL=PROMO[1], PROMO_HARI=f'data-dari="{PROMO[2]}" data-sampai="{PROMO[3]}" hidden',
+           ALASAN=alasan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
            WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
            LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
            BROSUR=brosur_html(), BROSUR_SMP=brosur_html('smp'), BROSUR_SMA=brosur_html('sma'), BROSUR_BIAYA=brosur_html('biaya'),
