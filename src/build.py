@@ -59,7 +59,9 @@ fees = [
  ("Pemeliharaan sarana asrama dan lingkungan pondok", "1.000.000", "1 tahun"), ("Pembelajaran IT", "1.000.000", "1 tahun"),
  ("Bangunan", "4.000.000", "3 tahun"), ("SPP", "1.450.000", "Per bulan"),
 ]
-assert sum(int(f[1].replace('.', '')) for f in fees) == 13350000
+# Pengaman salah ketik: bila biaya di atas diubah, tulis juga jumlah barunya di sini.
+JUMLAH_BIAYA = 13350000
+assert sum(int(f[1].replace('.', '')) for f in fees) == JUMLAH_BIAYA, "Jumlah biaya tidak sama dengan JUMLAH_BIAYA di src/build.py"
 
 waves = [
  ("Gelombang 1", "1 Oktober – 31 Desember 2026", "2026-10-01", "2026-12-31"),
