@@ -1,0 +1,36 @@
+name: Susun halaman website
+
+# Mengubah isi cukup di src/ atau assets/ (misalnya langsung lewat tombol pensil di GitHub). Alur ini menyusun ulang
+# berkas .html di akar dengan src/build.py, menyimpannya ke main, lalu meminta GitHub Pages menerbitkannya.
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "assets/**", ".github/workflows/susun.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: susun
+
+jobs:
+  susun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 src/build.py
+      - name: Simpan dan terbitkan bila ada yang berubah
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git add -A -- '*.html' sitemap.xml
+          if git diff --cached --quiet; then echo "Halaman sudah sesuai."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Susun ulang halaman dari src"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
