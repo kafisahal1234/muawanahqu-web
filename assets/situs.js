@@ -96,9 +96,9 @@
   const saat = f => { let t = 0; const g = () => { if (!t) t = requestAnimationFrame(() => { t = 0; f(); }); }; addEventListener('scroll', g, { passive: true }); addEventListener('resize', g); f(); };
 
   if (!diam) {
-    /* parallax hero: tiap cuplikan bergerak dengan kecepatan berbeda */
-    const hKlip = $$('.h-klip video'), hIsi = $('.h-isi'), laju = [.12, .3, .18, .38];
-    if (hero && innerWidth > 820) saat(() => { const y = scrollY; if (y > hero.offsetHeight) return; hKlip.forEach((v, i) => v.style.transform = `translateY(${y * laju[i]}px)`); hIsi.style.transform = `translateY(${y * -.12}px)`; });
+    /* parallax hero */
+    const hFoto = $('.h-foto'), hIsi = $('.h-isi');
+    if (hero && innerWidth > 820) saat(() => { const y = scrollY; if (y > hero.offsetHeight) return; hFoto.style.transform = `translateY(${y * .2}px)`; hIsi.style.transform = `translateY(${y * -.12}px)`; });
 
     /* layar terkunci: foto berikutnya membuka dari bawah, teksnya berganti */
     const alasan = $('.alasan'), als = $$('.als');
@@ -215,7 +215,6 @@
     const masuk = gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from(h1.words, { yPercent: 115, duration: hero ? 1.1 : .8, stagger: hero ? .1 : .05, onComplete: () => h1.revert() });
     if (hero) masuk
-      .from('.h-klip video', { clipPath: i => i % 2 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', duration: 1.2, stagger: .09, clearProps: 'clipPath' }, 0)
       .from('.h-bawah>*', { y: 24, opacity: 0, duration: .8, stagger: .08 }, .55);
     if ($('.umroh')) gsap.from('.umroh h2', { xPercent: 14, ease: 'none', scrollTrigger: { trigger: '.umroh', start: 'top bottom', end: 'center center', scrub: true } });
     ['#h-program', '#h-tanya', '#h-cerita', '.ajak h2', '.kaki-ajak h2'].filter(s => $(s)).forEach(s => { const h = pecah($(s)); gsap.from(h.words, { yPercent: 115, onComplete: () => h.revert(), duration: .9, stagger: .06, ease: 'power4.out', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }); });
