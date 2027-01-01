@@ -70,9 +70,17 @@
   if (lihat.showModal) $$('[data-brosur]').forEach(a => a.onclick = e => {
     e.preventDefault();
     const { brosur, hal } = a.dataset, judul = $('b', a).textContent;
-    $('#lihat-judul').textContent = judul; $('#lihat-simpan').href = a.href;
+    $('#lihat-judul').textContent = judul; $('#lihat-simpan').href = a.href; $('#lihat-simpan').textContent = 'Simpan PDF';
     lihatIsi.innerHTML = ''; lihatIsi.classList.remove('besar');
     for (let i = 1; i <= +hal; i++) { const g = new Image(); g.src = `assets/brosur/${brosur}-${i}.webp`; g.alt = `${judul}, halaman ${i}`; g.width = +$('img', a).getAttribute('width'); g.height = +$('img', a).getAttribute('height'); lihatIsi.append(g); }
+    lihat.showModal(); lihatIsi.scrollTo(0, 0); kunciGulir(true);
+  });
+  /* poster: dibuka sama seperti brosur, disimpan sebagai gambar */
+  if (lihat.showModal) $$('[data-poster]').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    $('#lihat-judul').textContent = $('b', a).textContent; $('#lihat-simpan').href = a.href; $('#lihat-simpan').textContent = 'Simpan gambar';
+    lihatIsi.innerHTML = ''; lihatIsi.classList.remove('besar');
+    const g = new Image(); g.src = a.href; g.alt = $('img', a).alt; g.width = 1080; g.height = 1350; g.className = 'tegak'; lihatIsi.append(g);
     lihat.showModal(); lihatIsi.scrollTo(0, 0); kunciGulir(true);
   });
   lihatIsi.onclick = e => {

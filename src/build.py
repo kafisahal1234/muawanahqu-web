@@ -128,6 +128,13 @@ def menit(t):
     j, m = t.split(' ')[0].split('.'); return int(j) * 60 + int(m)
 daily_html = "".join(f'<li data-m="{menit(t)}"><time>{E(t)}</time><span>{E(a)}</span></li>' for t, a in daily)
 
+# Poster PSB dari Kafi (1 Jan 2027), di halaman Daftar. Yang memuat tanggal gelombang (True) hilang sendiri bersama pengumumannya.
+poster = [("pendaftaran", "Pendaftaran santri baru", True), ("visi-misi", "Visi dan misi pondok", False), ("alasan", "Mengapa memilih pondok", False), ("daftar-sekarang", "Daftar sekarang", True)]
+masa_promo = f' data-dari="{PROMO[2]}" data-sampai="{PROMO[3]}" hidden'
+poster_html = "".join(
+  f'<a href="assets/poster/{k}.jpg" data-poster{masa_promo if gel else ""}><img src="assets/poster/{k}-kecil.webp" width="1080" height="1350" alt="Poster {j.lower()}" loading="lazy"><b>{j}</b></a>'
+  for k, j, gel in poster)
+
 # Halaman Biaya: tabelnya mengikuti brosur (permintaan Kafi 1 Jan 2027): komponen, biaya, keterangan, lalu satu total. Jangan dikelompokkan.
 fees_html = ('<table class="by-t"><caption class="sr">Rincian biaya pendidikan</caption><thead><tr><th scope="col">Komponen biaya</th><th scope="col">Biaya</th><th scope="col">Keterangan</th></tr></thead><tbody>'
   + "".join(f'<tr><th scope="row">{E(n)}</th><td>{E(v)}</td><td>{k}</td></tr>' for n, v, k in fees)
@@ -168,7 +175,7 @@ halaman = {
 # tautan lama ke bagian di beranda diarahkan ke halaman barunya
 PINDAH = """<script>(h=>{h=({keterampilan:'smp',program:'sma',alasan:'kehidupan',sehari:'kehidupan#sehari',biaya:'biaya',daftar:'daftar',brosur:'daftar#brosur',tanya:'daftar#tanya'})[h];if(h)location.replace(h)})(location.hash.slice(1))</script>
 """
-isi = dict(MENGAPA=mengapa_html, NEXT_RINGKAS=next_ringkas, PROGS_RINGKAS=progs_ringkas, TOTAL=titik(TOTAL), PROMO_NAMA=PROMO[0], PROMO_TGL=PROMO[1], PROMO_HARI=f'data-dari="{PROMO[2]}" data-sampai="{PROMO[3]}" hidden',
+isi = dict(POSTER=poster_html, MENGAPA=mengapa_html, NEXT_RINGKAS=next_ringkas, PROGS_RINGKAS=progs_ringkas, TOTAL=titik(TOTAL), PROMO_NAMA=PROMO[0], PROMO_TGL=PROMO[1], PROMO_HARI=f'data-dari="{PROMO[2]}" data-sampai="{PROMO[3]}" hidden',
            ALASAN=alasan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
            WAVES=waves_html, MISI=misi_html, FAQ=faq_html, NAME=NAME, WA=WA, MAPS=MAPS,
            LOGIN=LOGIN, DAFTAR_SMP=DAFTAR_SMP, DAFTAR_SMA=DAFTAR_SMA, WA_ICON=WA_ICON,
