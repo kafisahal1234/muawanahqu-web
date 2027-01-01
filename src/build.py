@@ -164,7 +164,6 @@ halaman = {
 }
 # tautan lama ke bagian di beranda diarahkan ke halaman barunya
 PINDAH = """<script>(h=>{h=({keterampilan:'smp',program:'sma',alasan:'kehidupan',sehari:'kehidupan#sehari',biaya:'biaya',daftar:'daftar',brosur:'daftar#brosur',tanya:'daftar#tanya'})[h];if(h)location.replace(h)})(location.hash.slice(1))</script>
-<link rel="preload" href="assets/video/quran.webp" as="image">
 """
 isi = dict(PROMO_NAMA=PROMO[0], PROMO_TGL=PROMO[1], PROMO_HARI=f'data-dari="{PROMO[2]}" data-sampai="{PROMO[3]}" hidden',
            ALASAN=alasan_html, SKILLS=skills_html, PROGS=progs_html, DAILY=daily_html, FEES=fees_html,
