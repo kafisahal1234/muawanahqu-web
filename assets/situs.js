@@ -51,6 +51,7 @@
   /* gelombang pendaftaran, dihitung menurut tanggal WIB */
   const wib = new Date(Date.now() + 7 * 36e5), hari = wib.toISOString().slice(0, 10);
   $('#tahun').textContent = hari.slice(0, 4);
+  $$('[data-dari]').forEach(e => { e.hidden = hari < e.dataset.dari || hari > e.dataset.sampai; });
   let kini = null;
   $$('.gelombang li').forEach(li => {
     const { start, end } = li.dataset, em = $('em', li);
