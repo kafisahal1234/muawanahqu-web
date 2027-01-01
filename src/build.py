@@ -128,20 +128,10 @@ def menit(t):
     j, m = t.split(' ')[0].split('.'); return int(j) * 60 + int(m)
 daily_html = "".join(f'<li data-m="{menit(t)}"><time>{E(t)}</time><span>{E(a)}</span></li>' for t, a in daily)
 
-# Halaman Biaya: satu total, lalu tiga bagian yang menjumlahnya; rinciannya dibuka dengan diketuk.
-kelompok = [("Per bulan", "SPP satu bulan", "Pendidikan, asrama, makan 3x sehari, dan laundry full service"),
-            ("1 tahun", "Biaya untuk 1 tahun", "Buku, kegiatan, UKS, pembelajaran IT, pemeliharaan, dan pengembangan pendidikan"),
-            ("3 tahun", "Biaya untuk 3 tahun", "Bangunan, perlengkapan asrama, seragam, MPLP, dan rapor")]
-fees_html = ""
-for k, judul, ket in kelompok:
-    isi = [f for f in fees if f[2] == k]
-    kepala = f'<span><b>{judul}</b><small>{ket}</small></span><strong>Rp&nbsp;{titik(sum(rp(f[1]) for f in isi))}</strong>'
-    if len(isi) == 1:
-        fees_html += f'<div class="by-k"><div class="by-j">{kepala}</div></div>'
-        continue
-    baris = "".join(f'<tr><th scope="row">{E(n)}</th><td>{E(v)}</td></tr>' for n, v, _ in isi)
-    fees_html += (f'<details class="by-k"><summary class="by-j">{kepala}<i>Lihat rincian</i></summary>'
-                  f'<table><caption class="sr">Rincian {judul[0].lower() + judul[1:]}</caption><tbody>{baris}</tbody></table></details>')
+# Halaman Biaya: satu daftar dan satu total, tanpa pengelompokan 1 tahun dan 3 tahun (permintaan Kafi 1 Jan 2027).
+fees_html = ('<table class="by-t"><caption class="sr">Rincian biaya pendidikan</caption><tbody>'
+  + "".join(f'<tr><th scope="row">{E(n)}{" per bulan" if k == "Per bulan" else ""}</th><td>{E(v)}</td></tr>' for n, v, k in fees)
+  + '</tbody></table>')
 TOTAL = sum(rp(f[1]) for f in fees)
 BANGUNAN = next(rp(f[1]) for f in fees if f[0] == "Bangunan")
 
@@ -168,7 +158,7 @@ halaman = {
  'smp': (f"SMP Tahfidz | {NAMA}", "SMP tahfidz putra di Metro, Lampung, untuk lulusan SD atau MI: halaqah Al Qur’an tiga kali sehari, pendidikan formal, dan kurikulum Santri Next.", ['kepala-smp', 'next', 'bekal-smp', 'ajak-smp'], False),
  'sma': (f"SMA Tahfidz | {NAMA}", "SMA tahfidz putra di Metro, Lampung, untuk lulusan SMP atau MTs: enam program, target hafal 15 juz, dan persiapan kuliah.", ['kepala-sma', 'program', 'ajak-sma'], False),
  'kehidupan': (f"Kehidupan di pondok | {NAMA}", "Halaqah, adab, pendampingan musyrif, dan jadwal harian santri Kampung Qur’an Al Muawanah dari tahajud sampai istirahat.", ['kepala-kehidupan', 'alasan', 'sehari'], True),
- 'biaya': (f"Biaya pendidikan 2027/2028 | {NAMA}", "Rincian biaya pendidikan Kampung Qur’an Al Muawanah tahun ajaran 2027/2028: SPP per bulan, biaya satu tahun, dan biaya tiga tahun.", ['biaya', 'ajak-biaya'], False),
+ 'biaya': (f"Biaya pendidikan 2027/2028 | {NAMA}", "Rincian biaya pendidikan Kampung Qur’an Al Muawanah tahun ajaran 2027/2028: SPP per bulan, seragam, perlengkapan asrama, bangunan, dan lainnya.", ['biaya', 'ajak-biaya'], False),
  'daftar': (f"Daftar santri baru 2027/2028 | {NAMA}", "Cara mendaftar santri baru SMP dan SMA Kampung Qur’an Al Muawanah 2027/2028, jadwal gelombang, brosur, dan tanya jawab.", ['daftar', 'tanya'], False),
 }
 # tautan lama ke bagian di beranda diarahkan ke halaman barunya
